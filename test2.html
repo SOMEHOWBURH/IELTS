@@ -63,11 +63,7 @@ small,.muted{color:var(--muted)}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .audiobar{position:sticky;top:49px;z-index:20;padding:12px 16px}
 @media (max-height:720px){.audiobar{position:static}}
-.audiobar details{margin:0}
-.audiobar .row{margin-bottom:6px}
-.audiobar .row:last-child{margin-bottom:0}
 #status{font-weight:500}
-label.inl{display:inline-flex;gap:6px;align-items:center;font-size:.9rem;color:var(--muted)}
 select,input[type=text],textarea{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px}
 select{padding:5px 8px;max-width:100%}
 input.gap{width:min(220px,60vw);padding:5px 8px;border-bottom:2px solid var(--ink);border-radius:4px}
@@ -103,44 +99,11 @@ textarea.essay{min-height:280px}
 .tick{color:var(--ok);font-weight:700;margin-left:6px}
 .panelfoot{position:sticky;bottom:0;z-index:15;background:var(--bg);border-top:1px solid var(--line);padding:10px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px}
 .score{font-weight:600}
-.timer{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-.timer .t{font-size:1.6rem;font-weight:600;font-variant-numeric:tabular-nums;min-width:4.2ch}
-.timer.low .t{color:var(--bad)}
-.tmsg{color:var(--bad);font-weight:600}
 .transcript{margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}
 .transcript .tbody{font-size:.95rem}
 .transcript .tbody p{margin:0 0 .5em}
-.wc{font-variant-numeric:tabular-nums;font-weight:600}
-.wc.short{color:var(--warn)}
-.wc.good{color:var(--ok)}
-.chart{width:100%;height:auto;max-width:640px;display:block;margin:10px 0}
-.chart text{fill:var(--ink);font:12px var(--sans)}
-.chart .axis{stroke:var(--line);stroke-width:1}
-.chart .bar0{fill:var(--c1)} .chart .bar1{fill:var(--c2)}
-.prompt{border-left:4px solid var(--accent);padding:4px 0 4px 14px;margin:0 0 12px}
-.prompt p{margin:0 0 .5em}
-details{margin:10px 0}
-details>summary{cursor:pointer;font-weight:600;color:var(--accent)}
-details .dbody{padding:8px 0 0}
-.model p{margin:0 0 .7em}
-.tbl{width:100%;border-collapse:collapse;font-size:.95rem}
-.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
-.tbl th{font-weight:600;color:var(--muted);font-size:.85rem}
-.tbl td.num,.tbl th.num{text-align:right;font-variant-numeric:tabular-nums}
-.tbl-wrap{overflow-x:auto}
-.cue{border:2px solid var(--ink);border-radius:8px;padding:14px 18px;max-width:520px;background:var(--surface)}
-.cue ul{margin:.3em 0 0;padding-left:1.2em}
-.bigclock{font-size:2.2rem;font-weight:600;font-variant-numeric:tabular-nums}
-.qlist{list-style:none;margin:0;padding:0}
-.qlist li{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
-.qlist li span{flex:1}
-.big{font-size:2rem;font-weight:600;font-variant-numeric:tabular-nums}
-.pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:.85rem;color:var(--muted)}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-@media (max-width:760px){.grid2{grid-template-columns:1fr}}
 .note{font-size:.88rem;color:var(--muted)}
 audio{width:100%; margin-top:10px;}
-@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
@@ -153,59 +116,25 @@ audio{width:100%; margin-top:10px;}
   <button class="tab" role="tab" data-tab="start" aria-selected="true">Start</button>
   <button class="tab" role="tab" data-tab="listening" aria-selected="false">Listening</button>
   <button class="tab" role="tab" data-tab="reading" aria-selected="false">Reading</button>
-  <button class="tab" role="tab" data-tab="writing" aria-selected="false">Writing</button>
-  <button class="tab" role="tab" data-tab="speaking" aria-selected="false">Speaking</button>
   <button class="tab" role="tab" data-tab="results" aria-selected="false">Results</button>
 </div></nav>
 <main class="wrap">
 <section class="panel" id="p-start">
   <div class="card">
     <h2>Test 2 Overview</h2>
-    <p>This test features authentic Cambridge audio for the Listening section. The Reading, Writing, and Speaking sections are kept from Test 1 for now.</p>
+    <p>This test features authentic Cambridge audio for the Listening section. The Reading section is kept from Test 1.</p>
     <div class="row"><button class="btn" id="goListening">Start Listening</button></div>
   </div>
 </section>
 <section class="panel" id="p-listening" hidden></section>
 <section class="panel" id="p-reading" hidden></section>
-<section class="panel" id="p-writing" hidden></section>
-<section class="panel" id="p-speaking" hidden></section>
 <section class="panel" id="p-results" hidden></section>
 </main>
 <script>
-/* ================= LISTENING DATA (Cambridge 21 Test 3) ================= */
 const LISTENING={sections:[
 {id:1,range:[1,10],theme:'Ferry to Shetland Islands',
  audio:'assets/audio/t2_s1.mp3',
- transcript:`TAMMY: You know when you went to the Shetland Islands last year, Paul? Did you go by ferry or did you fly? 
-PAUL: We went by ferry, Tammy. I prefer driving to flying – the journey feels like part of the holiday. 
-TAMMY: Mmm. Which ferry company did you use? 
-PAUL: There's only one – it's called Northern Ferries. The ferries all leave from Aberdeen. 
-TAMMY: How frequent are they? 
-PAUL: The service is pretty limited – there's only one ferry leaving every evening in summer anyway, seven days a week – I'm not sure about the winter months. They may only run on four or five days then. 
-TAMMY: OK. So it's an overnight trip. I quite like that idea. Leaving at night and waking up as you arrive on the island. Can you remember how much you paid for your tickets? 
-PAUL: They were really cheap and four people and a car worked out at just under £250. 
-TAMMY: Really? I was expecting it to be more like £400 during the peak season. 
-PAUL: So was I. It's great value. It's a good idea to book in advance because I think they get booked up quite quickly – especially during the school holidays. 
-TAMMY: Yes, I suppose so. I'm just not 100% sure of our plans yet. What if I had to cancel? 
-PAUL: That could be a problem. I don't think it's their policy to give refunds – just a voucher – which you can use at a later date. But you have to cancel a month in advance to get that. 
-TAMMY: Right. Well we need to make up our minds quickly then. 
-PAUL: You'd want to book a cabin too. We booked too late to get a cabin with a window. They're more expensive but much nicer than the inner cabins. You don't have to book a cabin at all but I think it's worth paying for. They also have luxury cabins, which are only for two people and have a TV – but I wouldn't bother with those. 
-TAMMY: No, I agree. 
-PAUL: The only other thing I can think of is to make sure you bring snacks for the kids. The selection on board is quite limited and not that healthy either. 
-TAMMY: Mmm. What about wifi on board? Is that any good? 
-PAUL: Not really. So it's best to bring some books for them. 
-TAMMY: OK. We may need to bring the dog if I can't get anyone to look after him. 
-PAUL: We brought ours and it was fine. The kennels on board are OK – they're quite big – you just need to provide a blanket. 
-TAMMY: Uhuh. Sounds good. 
-PAUL: It was all very easy really – and it was quite an adventure for the kids. They loved being on the sea at night and in the morning keeping a lookout for dolphins – we saw loads. 
-TAMMY: Oh, the kids would love that! 
-PAUL: One other thing. We arrived in Aberdeen hours before the ferry was due to leave so we decided to go somewhere else rather than hang around at the port for so long. 
-TAMMY: Where did you go? 
-PAUL: Drum Castle. 
-TAMMY: I've never heard of it. Is that spelt like the instrument? 
-PAUL: Yeah. It's really worth visiting. It's got an impressive tower and beautiful gardens and ancient woodland. 
-TAMMY: Sounds lovely. Does it have a restaurant? 
-PAUL: It's only got a coffee shop – no restaurant. We looked up restaurants in the area and found an Italian one in a village nearby.`,
+ transcript:`TAMMY: You know when you went to the Shetland Islands last year, Paul? Did you go by ferry or did you fly? PAUL: We went by ferry, Tammy. I prefer driving to flying – the journey feels like part of the holiday. TAMMY: Mmm. Which ferry company did you use? PAUL: There's only one – it's called Northern Ferries. The ferries all leave from Aberdeen. TAMMY: How frequent are they? PAUL: The service is pretty limited – there's only one ferry leaving every evening in summer anyway, seven days a week – I'm not sure about the winter months. They may only run on four or five days then. TAMMY: OK. So it's an overnight trip. I quite like that idea. Leaving at night and waking up as you arrive on the island. Can you remember how much you paid for your tickets? PAUL: They were really cheap and four people and a car worked out at just under £250. TAMMY: Really? I was expecting it to be more like £400 during the peak season. PAUL: So was I. It's great value. It's a good idea to book in advance because I think they get booked up quite quickly – especially during the school holidays. TAMMY: Yes, I suppose so. I'm just not 100% sure of our plans yet. What if I had to cancel? PAUL: That could be a problem. I don't think it's their policy to give refunds – just a voucher – which you can use at a later date. But you have to cancel a month in advance to get that. TAMMY: Right. Well we need to make up our minds quickly then. PAUL: You'd want to book a cabin too. We booked too late to get a cabin with a window. They're more expensive but much nicer than the inner cabins. You don't have to book a cabin at all but I think it's worth paying for. They also have luxury cabins, which are only for two people and have a TV – but I wouldn't bother with those. TAMMY: No, I agree. PAUL: The only other thing I can think of is to make sure you bring snacks for the kids. The selection on board is quite limited and not that healthy either. TAMMY: Mmm. What about wifi on board? Is that any good? PAUL: Not really. So it's best to bring some books for them. TAMMY: OK. We may need to bring the dog if I can't get anyone to look after him. PAUL: We brought ours and it was fine. The kennels on board are OK – they're quite big – you just need to provide a blanket. TAMMY: Uhuh. Sounds good. PAUL: It was all very easy really – and it was quite an adventure for the kids. They loved being on the sea at night and in the morning keeping a lookout for dolphins – we saw loads. TAMMY: Oh, the kids would love that! PAUL: One other thing. We arrived in Aberdeen hours before the ferry was due to leave so we decided to go somewhere else rather than hang around at the port for so long. TAMMY: Where did you go? PAUL: Drum Castle. TAMMY: I've never heard of it. Is that spelt like the instrument? PAUL: Yeah. It's really worth visiting. It's got an impressive tower and beautiful gardens and ancient woodland. TAMMY: Sounds lovely. Does it have a restaurant? PAUL: It's only got a coffee shop – no restaurant. We looked up restaurants in the area and found an Italian one in a village nearby.`,
  groups:[{kind:'gaps',from:1,to:10,title:'Ferry to Shetland Islands',
   inst:'Complete the notes below. Write <b>ONE WORD AND/OR A NUMBER</b> for each answer.',
   lines:[
@@ -226,87 +155,28 @@ PAUL: It's only got a coffee shop – no restaurant. We looked up restaurants in
 },
 {id:2,range:[11,20],theme:'Advice on starting a street food business',
  audio:'assets/audio/t2_s2.mp3',
- transcript:`Good evening everyone. My name's Jon and I run Veg Out, a street food business selling vegan food. Since 2012 I've been travelling all around the country cooking vegan food in my converted van and selling it at all kinds of outdoor events. I'm here to give you some advice based on my experience. 
-The good news is that there's never been a better time to start your own street food business. Street food continues to grow in popularity. I think there are a couple of reasons for this. The first is that street food is a reaction against fast food. Street food ranges from high quality burgers to vegan curries and everything in between. But while fast food is cheap and easy to find, it's not particularly good for you. It's also the same everywhere. What you get with street food on the other hand is something different. People like the idea of trying something they can't get anywhere else. They also like seeing food prepared in front of them and which hasn't come straight out of a freezer. 
-You need to think about the best place to sell your street food. People always think music festivals are an obvious place to start but the cost of renting a space can be huge. And there's always a lot of competition. Food markets, on the other hand, are great because customers are always really interested in food and give great feedback. And if you can get a spot in your local park – fantastic. Usually very relaxed but with lots of customers passing by. Once you get established you'll start getting asked to do parties – which can be really challenging but lots of fun. Having street food at weddings has become quite fashionable too – but you need to really know what you're doing as everything needs to be perfect. 
-Setting up a street food business costs a lot less than opening a restaurant or café but you'll have to buy some basic equipment. I'd try to get things like hobs and fridges second hand if you can. You can replace them with better quality stuff if your business takes off. Renting is another option but you'll end up spending more money rather than saving it. 
-You've probably got a good idea about the food you're planning to sell. I expect you've done some research to find out if anyone else is selling a similar product. And you'll have thought about any possible allergies to nuts or eggs etc. But there's one thing people don't always think about and that's how you're going to serve it. On a plate? In a bag? Will you provide a fork? Will it all be easily recyclable or reusable? It's got to be easy to eat and look attractive or customers won't come back. 
-Once you get started, you should be prepared for things to go wrong. Every business faces problems and here are a few examples from street food businesses that I know. 
-My friends who run Thai Basil started by juggling their street food business with their day jobs in a restaurant. Their work-life balance was non-existent as they were working til midnight in the restaurant all week and then took their food truck to markets on their days off. 
-The owners of Basque found it was hard to make a profit because the price of fish – essential for some of their dishes – was so high. And it was hard to charge customers a lot more for those dishes. So they had to stop focussing on fish dishes and include more vegetarian food. 
-The owners of Lou's kitchen were making salads to order from their van and some of their dishes were quite complicated. At one of their first events they ended up with people standing in a long queue for more than 15 minutes – and many of them lost patience. So make sure whatever you offer can be served quickly and efficiently. 
-The owners of Chip Chop had found a perfect venue near a beach where there weren't any other street food trucks. But what they hadn't realised was that they'd need a special licence – which individual businesses don't need at markets or festivals. It was a complicated process and in the end they gave up.`,
+ transcript:`Good evening everyone. My name's Jon and I run Veg Out, a street food business selling vegan food. Since 2012 I've been travelling all around the country cooking vegan food in my converted van and selling it at all kinds of outdoor events. I'm here to give you some advice based on my experience. The good news is that there's never been a better time to start your own street food business. Street food continues to grow in popularity. I think there are a couple of reasons for this. The first is that street food is a reaction against fast food. Street food ranges from high quality burgers to vegan curries and everything in between. But while fast food is cheap and easy to find, it's not particularly good for you. It's also the same everywhere. What you get with street food on the other hand is something different. People like the idea of trying something they can't get anywhere else. They also like seeing food prepared in front of them and which hasn't come straight out of a freezer. You need to think about the best place to sell your street food. People always think music festivals are an obvious place to start but the cost of renting a space can be huge. And there's always a lot of competition. Food markets, on the other hand, are great because customers are always really interested in food and give great feedback. And if you can get a spot in your local park – fantastic. Usually very relaxed but with lots of customers passing by. Once you get established you'll start getting asked to do parties – which can be really challenging but lots of fun. Having street food at weddings has become quite fashionable too – but you need to really know what you're doing as everything needs to be perfect. Setting up a street food business costs a lot less than opening a restaurant or café but you'll have to buy some basic equipment. I'd try to get things like hobs and fridges second hand if you can. You can replace them with better quality stuff if your business takes off. Renting is another option but you'll end up spending more money rather than saving it. You've probably got a good idea about the food you're planning to sell. I expect you've done some research to find out if anyone else is selling a similar product. And you'll have thought about any possible allergies to nuts or eggs etc. But there's one thing people don't always think about and that's how you're going to serve it. On a plate? In a bag? Will you provide a fork? Will it all be easily recyclable or reusable? It's got to be easy to eat and look attractive or customers won't come back. Once you get started, you should be prepared for things to go wrong. Every business faces problems and here are a few examples from street food businesses that I know. My friends who run Thai Basil started by juggling their street food business with their day jobs in a restaurant. Their work-life balance was non-existent as they were working til midnight in the restaurant all week and then took their food truck to markets on their days off. The owners of Basque found it was hard to make a profit because the price of fish – essential for some of their dishes – was so high. And it was hard to charge customers a lot more for those dishes. So they had to stop focussing on fish dishes and include more vegetarian food. The owners of Lou's kitchen were making salads to order from their van and some of their dishes were quite complicated. At one of their first events they ended up with people standing in a long queue for more than 15 minutes – and many of them lost patience. So make sure whatever you offer can be served quickly and efficiently. The owners of Chip Chop had found a perfect venue near a beach where there weren't any other street food trucks. But what they hadn't realised was that they'd need a special licence – which individual businesses don't need at markets or festivals. It was a complicated process and in the end they gave up.`,
  groups:[
-  {kind:'select',from:11,to:12,inst:'Choose TWO letters, <b>A-E</b>. Which TWO explanations for the popularity of street food are given?',
-   choices:['A','B','C','D','E'],
-   items:[{n:11,q:'First answer'},{n:12,q:'Second answer'}]},
-  {kind:'select',from:13,to:14,inst:'Choose TWO letters, <b>A-E</b>. Which TWO pieces of advice are given about buying equipment?',
-   choices:['A','B','C','D','E'],
-   items:[{n:13,q:'First answer'},{n:14,q:'Second answer'}]},
+  {kind:'select',from:11,to:12,inst:'Choose TWO letters, <b>A-E</b>. Which TWO explanations for the popularity of street food are given?',choices:['A','B','C','D','E'],items:[{n:11,q:'First answer'},{n:12,q:'Second answer'}]},
+  {kind:'select',from:13,to:14,inst:'Choose TWO letters, <b>A-E</b>. Which TWO pieces of advice are given about buying equipment?',choices:['A','B','C','D','E'],items:[{n:13,q:'First answer'},{n:14,q:'Second answer'}]},
   {kind:'mcq',from:15,to:16,inst:'Choose the correct letter, <b>A, B or C</b>.',items:[
    {n:15,q:'What advice is given about creating a product for a street food business?',o:['Provide information about the ingredients.','It is important to have an original product.','The presentation is an important factor.']}
   ]},
-  {kind:'select',from:17,to:20,inst:'What problem did the owners of each of the following street food businesses experience? Choose <b>FOUR</b> answers from the box.',
-   boxTitle:'Problems',box:[['A','Some ingredients were too expensive.'],['B','The meals took a long time to prepare.'],['C','They had no money for marketing.'],['D','It was difficult to get a permit to sell food.'],['E','A competitor was selling similar food in their area.'],['F','They worked very long hours.']],
-   choices:['A','B','C','D','E','F'],
-   items:[{n:17,q:'Thai Basil'},{n:18,q:'Basque'},{n:19,q:'Lou\'s kitchen'},{n:20,q:'Chip Chop'}]}
+  {kind:'select',from:17,to:20,inst:'What problem did the owners of each of the following street food businesses experience? Choose <b>FOUR</b> answers from the box.',boxTitle:'Problems',box:[['A','Some ingredients were too expensive.'],['B','The meals took a long time to prepare.'],['C','They had no money for marketing.'],['D','It was difficult to get a permit to sell food.'],['E','A competitor was selling similar food in their area.'],['F','They worked very long hours.']],choices:['A','B','C','D','E','F'],items:[{n:17,q:'Thai Basil'},{n:18,q:'Basque'},{n:19,q:"Lou's kitchen"},{n:20,q:'Chip Chop'}]}
  ]
 },
 {id:3,range:[21,30],theme:'Sustainable fashion project',
  audio:'assets/audio/t2_s3.mp3',
- transcript:`MADDY: Shall we go through our research for our sustainable fashion project? 
-RYAN: Good idea. I think I've done enough reading now. 
-MADDY: Me too. I've learnt such a lot about what sustainability actually means. 
-RYAN: Mmm, same for me with ethical fashion. I didn't really appreciate the difference between that and sustainable fashion before doing this research. 
-MADDY: I know – most people use these terms interchangeably – but in fact the difference is quite distinct when you think about it. Sustainable relates to the environment and ethical relates more to the way workers or animals are treated. 
-RYAN: I totally understand why people get confused, though. There are so many other terms used – like 'eco-friendly', which is actually quite meaningless. 
-MADDY: And the way companies use these terms when describing their products doesn't help. They're often deliberately vague, I think, and don't provide enough information about how their products are made. 
-RYAN: Yes. 
-MADDY: It was interesting to read about the debates surrounding wool production and how ethical and sustainable that is. It's generally considered to be sustainable because it's a natural product. 
-RYAN: And it also lasts a long time and can be recycled. All very positive. But I wasn't convinced by the argument that wool production is sustainable because it doesn't use many chemicals – what about all the fungicides and insecticides used in sheep farming? 
-MADDY: Good point. And I couldn't find any evidence for the claim about sheep farming being better for the environment than cattle farming. 
-RYAN: No – they're both really bad. I read different reports about how unethical it is to even shear sheep. Some people say it's cruel but as long as the sheep are kept in good condition I can't see anything wrong with it. 
-MADDY: Me neither. 
-RYAN: Shall we talk about some of the semi-synthetic new fabrics now? 
-MADDY: OK, let's do that. 
-RYAN: Let's start with Lyocell, I've been reading about that. 
-MADDY: Yeah, that's the one produced from the pulp of eucalyptus trees, isn't it? 
-RYAN: Yes, and what happens with that is really impressive. Over 99% of dissolving agents used in the manufacturing process are used again. 
-MADDY: Yeah. Now, there are a few semi-synthetic fabrics that I'd never heard of. Like Cupro, for example. 
-RYAN: Made from byproducts of the cotton industry to create a kind of vegan silk. But I'm not sure how sustainable this really is as there are so many reports of pollution caused by the manufacturing process. 
-MADDY: Mmm. It doesn't compare favourably with all the other sustainable fabrics we've looked at, no. 
-RYAN: Bamboo is one fabric we're all familiar with. But I didn't know that it was only organic bamboo that's truly sustainable. 
-MADDY: Me neither. Apparently, the manufacturing process for a significant proportion of bamboo is chemically quite intensive – which obviously can be quite damaging. 
-RYAN: EcoVero is an example of a semi-synthetic fabric which is becoming really popular. 
-MADDY: Probably because manufacturing causes 50 percent fewer emissions and takes up half as much energy as conventional fabrics. That saves production costs as well as being better for the environment. 
-RYAN: That's true. I think demand for cork will continue to grow. It works really well in vegan shoes and bags. 
-MADDY: Mmm and it's the only fabric that's fundamentally sustainable – the cork trees it comes from are renewable and the product itself is both recyclable and biodegradable – which is unique. 
-RYAN: And the harvesting process is actually good for the trees. There are no downsides to using this source at all. 
-MADDY: Hemp is another really good sustainable fabric from a natural source. 
-RYAN: Yes. Did you know that clothes made from hemp protect the wearer from the sun and it's also antibacterial? 
-MADDY: No, I didn't. But I did read that it's quite hard to grow, so perhaps that's why it's not as common as you'd think.`,
+ transcript:`MADDY: Shall we go through our research for our sustainable fashion project? RYAN: Good idea. I think I've done enough reading now. MADDY: Me too. I've learnt such a lot about what sustainability actually means. RYAN: Mmm, same for me with ethical fashion. I didn't really appreciate the difference between that and sustainable fashion before doing this research. MADDY: I know – most people use these terms interchangeably – but in fact the difference is quite distinct when you think about it. Sustainable relates to the environment and ethical relates more to the way workers or animals are treated. RYAN: I totally understand why people get confused, though. There are so many other terms used – like 'eco-friendly', which is actually quite meaningless. MADDY: And the way companies use these terms when describing their products doesn't help. They're often deliberately vague, I think, and don't provide enough information about how their products are made. RYAN: Yes. MADDY: It was interesting to read about the debates surrounding wool production and how ethical and sustainable that is. It's generally considered to be sustainable because it's a natural product. RYAN: And it also lasts a long time and can be recycled. All very positive. But I wasn't convinced by the argument that wool production is sustainable because it doesn't use many chemicals – what about all the fungicides and insecticides used in sheep farming? MADDY: Good point. And I couldn't find any evidence for the claim about sheep farming being better for the environment than cattle farming. RYAN: No – they're both really bad. I read different reports about how unethical it is to even shear sheep. Some people say it's cruel but as long as the sheep are kept in good condition I can't see anything wrong with it. MADDY: Me neither. RYAN: Shall we talk about some of the semi-synthetic new fabrics now? MADDY: OK, let's do that. RYAN: Let's start with Lyocell, I've been reading about that. MADDY: Yeah, that's the one produced from the pulp of eucalyptus trees, isn't it? RYAN: Yes, and what happens with that is really impressive. Over 99% of dissolving agents used in the manufacturing process are used again. MADDY: Yeah. Now, there are a few semi-synthetic fabrics that I'd never heard of. Like Cupro, for example. RYAN: Made from byproducts of the cotton industry to create a kind of vegan silk. But I'm not sure how sustainable this really is as there are so many reports of pollution caused by the manufacturing process. MADDY: Mmm. It doesn't compare favourably with all the other sustainable fabrics we've looked at, no. RYAN: Bamboo is one fabric we're all familiar with. But I didn't know that it was only organic bamboo that's truly sustainable. MADDY: Me neither. Apparently, the manufacturing process for a significant proportion of bamboo is chemically quite intensive – which obviously can be quite damaging. RYAN: EcoVero is an example of a semi-synthetic fabric which is becoming really popular. MADDY: Probably because manufacturing causes 50 percent fewer emissions and takes up half as much energy as conventional fabrics. That saves production costs as well as being better for the environment. RYAN: That's true. I think demand for cork will continue to grow. It works really well in vegan shoes and bags. MADDY: Mmm and it's the only fabric that's fundamentally sustainable – the cork trees it comes from are renewable and the product itself is both recyclable and biodegradable – which is unique. RYAN: And the harvesting process is actually good for the trees. There are no downsides to using this source at all. MADDY: Hemp is another really good sustainable fabric from a natural source. RYAN: Yes. Did you know that clothes made from hemp protect the wearer from the sun and it's also antibacterial? MADDY: No, I didn't. But I did read that it's quite hard to grow, so perhaps that's why it's not as common as you'd think.`,
  groups:[
-  {kind:'select',from:21,to:22,inst:'Choose TWO letters, <b>A-E</b>. Which TWO points do the speakers make about the terms \'ethical\' and \'sustainable\' fashion?',
-   choices:['A','B','C','D','E'],
-   items:[{n:21,q:'First answer'},{n:22,q:'Second answer'}]},
-  {kind:'select',from:23,to:24,inst:'Choose TWO letters, <b>A-E</b>. Which TWO claims about wool production do the speakers doubt?',
-   choices:['A','B','C','D','E'],
-   items:[{n:23,q:'First answer'},{n:24,q:'Second answer'}]},
-  {kind:'select',from:25,to:30,inst:'Choose <b>SIX</b> answers from the box and write the correct letter, <b>A-H</b>.',
-   boxTitle:'Fabric features',box:[['A','The production process is fuel efficient.'],['B','It is the least sustainable of alternative fabrics.'],['C','Production costs are high.'],['D','It provides additional health benefits.'],['E','It is not durable in the long-term.'],['F','It needs to be produced in a certain way to be sustainable.'],['G','Chemicals required for production can be reused.'],['H','This is from a wholly sustainable source.']],
-   choices:['A','B','C','D','E','F','G','H'],
-   items:[{n:25,q:'Lyocell'},{n:26,q:'Cupro'},{n:27,q:'Bamboo'},{n:28,q:'EcoVero'},{n:29,q:'Cork'},{n:30,q:'Hemp'}]}
+  {kind:'select',from:21,to:22,inst:'Choose TWO letters, <b>A-E</b>. Which TWO points do the speakers make about the terms \'ethical\' and \'sustainable\' fashion?',choices:['A','B','C','D','E'],items:[{n:21,q:'First answer'},{n:22,q:'Second answer'}]},
+  {kind:'select',from:23,to:24,inst:'Choose TWO letters, <b>A-E</b>. Which TWO claims about wool production do the speakers doubt?',choices:['A','B','C','D','E'],items:[{n:23,q:'First answer'},{n:24,q:'Second answer'}]},
+  {kind:'select',from:25,to:30,inst:'Choose <b>SIX</b> answers from the box.',boxTitle:'Fabric features',box:[['A','The production process is fuel efficient.'],['B','It is the least sustainable of alternative fabrics.'],['C','Production costs are high.'],['D','It provides additional health benefits.'],['E','It is not durable in the long-term.'],['F','It needs to be produced in a certain way to be sustainable.'],['G','Chemicals required for production can be reused.'],['H','This is from a wholly sustainable source.']],choices:['A','B','C','D','E','F','G','H'],items:[{n:25,q:'Lyocell'},{n:26,q:'Cupro'},{n:27,q:'Bamboo'},{n:28,q:'EcoVero'},{n:29,q:'Cork'},{n:30,q:'Hemp'}]}
  ]
 },
 {id:4,range:[31,40],theme:'Invasive species',
  audio:'assets/audio/t2_s4.mp3',
- transcript:`Today I'm going to talk about invasive species. Let me start by saying what an invasive species is and what it's not. Invasive species are any animal or plant that is introduced into an environment by humans, and which is then harmful to that environment. It's important to be clear that not all introduced species are invasive. Many introduced – or non-native – species thrive in new areas without posing any threat. 
-In some cases, invasive species have changed the natural world beyond recognition, so let's look at the different ways they can be problematic. First of all, invasive species may eat native species, or sometimes they may bring a disease with them, which native species have never faced before and therefore have no defences against. Often the invasive species breed very quickly – which further adds to the problem of native species losing their sources of food. Species invasions are one of the biggest causes of damage in an ecosystem, actually putting its survival at risk. 
-So, how do invasive species spread? Without a doubt, the biggest cause is human activity. This could be intentional, or it could be accidental, such as when people who've been on holiday in another country come back with, say, the seeds of plants on their clothes or shoes. Plants and animals, especially insects, arrive in or on the cargo of ships, and then escape into their new 'home'. But sometimes humans deliberately move animals and plants around the world, for example to use them to control pests on farms, or to be pets. This can go very wrong if those animals and plants move into wild settings and start breeding or begin growing in ways that weren't predicted. 
-Let's now look at an example of an invasive species here in Australia: Rhinella marina is a species of toad that was deliberately introduced from Hawaii in 1935 as a form of biological control. It was hoped that the toads would eat the grey-backed beetles responsible for destroying crops of sugar on many of the plantations. At first, just a handful of toads were released by scientists into Queensland, but this number soon grew as other states followed suit. Within two years, 62,000 young toads had been released into the wild. The toads did nothing to protect the plantations, but they did reproduce rapidly and could soon be found all over the northern half of the country. The toads are poisonous at every stage of their life cycle, and anything that eats them will die. 
-My second example regarding invasive species is the United Kingdom. Actually, there are more than three-thousand invasive species there, including some that are extremely common. Some invasive plants, such as Japanese knotweed, have had a devastating impact on parts of the UK. Gardeners in the nineteenth century considered it a beautiful ornamental plant – which it is, when it's kept under control – but it soon spread into the countryside and remains a problem even to this day as it's so hard to eradicate. Another invasive plant is rhododendrons, which can be found in UK parks and woodlands. Their introduction dates back to 1763, but they're now seen as harmful because they block out so much light that native wild flowers can't grow beneath them. 
-And then there are grey squirrels, which are one invasive species almost everyone in the UK will have come across. They were brought to the UK from North America and introduced to private estates around the 1870s but are now found everywhere, from forests to city squares. Grey squirrels have outcompeted the smaller, native red squirrels. They both eat the same food, and the grey squirrels carry a type of virus that is deadly to the red squirrels. Red squirrel populations have collapsed, and there are only a handful of sites left in the UK where they're found. 
-An important question for ecologists worldwide is, what can we do to tackle the problem of invasive species? The first step in controlling invasive species is learning about the behaviour of new species coming into the country. Monitoring is an important part of this, so that we can know if the new species begins to have a negative impact in its new environment. One effective way to keep track of invasive species is to create a database for the whole country. That way, all relevant authorities and agencies can share important information and take whatever action's needed. But the public also have a vital role to play in this process. They should be encouraged to photograph harmful species – because this helps with identification – and then to report when and where these were observed.`,
+ transcript:`Today I'm going to talk about invasive species. Let me start by saying what an invasive species is and what it's not. Invasive species are any animal or plant that is introduced into an environment by humans, and which is then harmful to that environment. It's important to be clear that not all introduced species are invasive. Many introduced – or non-native – species thrive in new areas without posing any threat. In some cases, invasive species have changed the natural world beyond recognition, so let's look at the different ways they can be problematic. First of all, invasive species may eat native species, or sometimes they may bring a disease with them, which native species have never faced before and therefore have no defences against. Often the invasive species breed very quickly – which further adds to the problem of native species losing their sources of food. Species invasions are one of the biggest causes of damage in an ecosystem, actually putting its survival at risk. So, how do invasive species spread? Without a doubt, the biggest cause is human activity. This could be intentional, or it could be accidental, such as when people who've been on holiday in another country come back with, say, the seeds of plants on their clothes or shoes. Plants and animals, especially insects, arrive in or on the cargo of ships, and then escape into their new 'home'. But sometimes humans deliberately move animals and plants around the world, for example to use them to control pests on farms, or to be pets. This can go very wrong if those animals and plants move into wild settings and start breeding or begin growing in ways that weren't predicted. Let's now look at an example of an invasive species here in Australia: Rhinella marina is a species of toad that was deliberately introduced from Hawaii in 1935 as a form of biological control. It was hoped that the toads would eat the grey-backed beetles responsible for destroying crops of sugar on many of the plantations. At first, just a handful of toads were released by scientists into Queensland, but this number soon grew as other states followed suit. Within two years, 62,000 young toads had been released into the wild. The toads did nothing to protect the plantations, but they did reproduce rapidly and could soon be found all over the northern half of the country. The toads are poisonous at every stage of their life cycle, and anything that eats them will die. My second example regarding invasive species is the United Kingdom. Actually, there are more than three-thousand invasive species there, including some that are extremely common. Some invasive plants, such as Japanese knotweed, have had a devastating impact on parts of the UK. Gardeners in the nineteenth century considered it a beautiful ornamental plant – which it is, when it's kept under control – but it soon spread into the countryside and remains a problem even to this day as it's so hard to eradicate. Another invasive plant is rhododendrons, which can be found in UK parks and woodlands. Their introduction dates back to 1763, but they're now seen as harmful because they block out so much light that native wild flowers can't grow beneath them. And then there are grey squirrels, which are one invasive species almost everyone in the UK will have come across. They were brought to the UK from North America and introduced to private estates around the 1870s but are now found everywhere, from forests to city squares. Grey squirrels have outcompeted the smaller, native red squirrels. They both eat the same food, and the grey squirrels carry a type of virus that is deadly to the red squirrels. Red squirrel populations have collapsed, and there are only a handful of sites left in the UK where they're found. An important question for ecologists worldwide is, what can we do to tackle the problem of invasive species? The first step in controlling invasive species is learning about the behaviour of new species coming into the country. Monitoring is an important part of this, so that we can know if the new species begins to have a negative impact in its new environment. One effective way to keep track of invasive species is to create a database for the whole country. That way, all relevant authorities and agencies can share important information and take whatever action's needed. But the public also have a vital role to play in this process. They should be encouraged to photograph harmful species – because this helps with identification – and then to report when and where these were observed.`,
  groups:[{kind:'gaps',from:31,to:40,title:'Invasive species',
   inst:'Complete the notes below. Write <b>ONE WORD ONLY</b> for each answer.',
   lines:[
@@ -373,7 +243,7 @@ paras:[
 ['F',`Teenagers face a particular problem, because their internal clocks naturally move later during adolescence. They feel alert in the evening and sleepy in the morning, which does not fit an early school day. For this reason, a number of schools in several countries have tried starting lessons later. In these trials, students generally slept longer, and some schools reported better moods and fewer absences, although the evidence for better exam results is mixed. Critics point out that later starts can make life difficult for working parents and can disturb after-school sport.`]
 ],
 groups:[
- {kind:'select',from:14,to:19,inst:'Reading Passage 2 has six paragraphs, <b>A–F</b>. Choose the correct heading for each paragraph from the list of headings below. Write the correct number, <b>i–viii</b>, next to Questions 14–19.',
+ {kind:'select',from:14,to:19,inst:'Reading Passage 2 has six paragraphs, <b>A–F</b>. Choose the correct heading for each paragraph from the list of headings below.',
   boxTitle:'List of headings',box:[['i','The health risks of too little sleep'],['ii','How much sleep people really need'],['iii','Why bright screens may disturb sleep'],['iv','How sleep helps us to learn'],['v','The stages of a night\'s sleep'],['vi','Experiments with later school days'],['vii','How sleep has changed over the centuries'],['viii','Dreams and creativity']],
   choices:['i','ii','iii','iv','v','vi','vii','viii'],items:[
   {n:14,q:'Paragraph A'},{n:15,q:'Paragraph B'},{n:16,q:'Paragraph C'},{n:17,q:'Paragraph D'},{n:18,q:'Paragraph E'},{n:19,q:'Paragraph F'}]},
@@ -399,7 +269,7 @@ paras:[
 ['G',`Citizen science will probably never replace professional scientists. Nevertheless, it is likely to become a normal part of science, particularly in fields that need enormous amounts of data, such as astronomy and ecology. Its greatest value, though, may not lie in the data at all. People who take part learn how scientists work, how evidence is collected and why mistakes matter, and this could improve the public's understanding of science more than any lecture or textbook.`]
 ],
 groups:[
- {kind:'select',from:27,to:31,inst:'Reading Passage 3 has seven paragraphs, <b>A–G</b>. Which paragraph contains the following information? Write the correct letter, <b>A–G</b>, next to Questions 27–31. You may use any letter more than once.',
+ {kind:'select',from:27,to:31,inst:'Reading Passage 3 has seven paragraphs, <b>A–G</b>. Which paragraph contains the following information?',
   choices:['A','B','C','D','E','F','G'],items:[
   {n:27,q:'an example of a game being used to solve a scientific problem'},
   {n:28,q:'an example of the public taking part in science more than a hundred years ago'},
@@ -413,7 +283,7 @@ groups:[
   {n:34,q:'Volunteers\' data is always as accurate as the data collected by experts.'},
   {n:35,q:'Statistical methods cannot completely remove bias from volunteers\' records.'},
   {n:36,q:'Competition between volunteers is the best way to keep them interested.'}]},
- {kind:'select',from:37,to:40,inst:'Complete the summary using the list of words, <b>A–H</b>, below. Write the correct letter next to Questions 37–40.',
+ {kind:'select',from:37,to:40,inst:'Complete the summary using the list of words, <b>A–H</b>, below.',
   boxTitle:'Words',box:[['A','understanding'],['B','competition'],['C','professional scientists'],['D','majority'],['E','equipment'],['F','feedback'],['G','funding'],['H','training']],
   choices:['A','B','C','D','E','F','G','H'],
   items:[
@@ -434,60 +304,6 @@ const KEY={
   27:'D',28:'A',29:'F',30:'C',31:'E',32:'NO',33:'YES',34:'NO',35:'YES',36:'NOT GIVEN',37:'F',38:'D',39:'C',40:'A'}
 };
 
-const WRITING={
- chart:{cats:['Car','Bus','Train','Bicycle','Walking'],y2000:[52,20,12,6,10],y2020:[38,18,20,14,10]},
- t1ac:`The chart below shows the percentage of workers in the city of Riverton who used five different ways of travelling to work in 2000 and in 2020.`,
- t1acTask:`Summarise the information by selecting and reporting the main features, and make comparisons where relevant.`,
- t1gt:[`You bought a tablet computer from an online shop two weeks ago. It stopped working after a few days.`,`Write a letter to the shop manager. In your letter:`],
- t1gtBullets:['describe the problem','explain what you have already done to try to solve it','say what you would like the shop to do'],
- t2:`Some people believe that children should start learning a foreign language at primary school. Others think it is better to wait until they are older.`,
- t2Task:`Discuss both these views and give your own opinion.`,
- t2Extra:`Give reasons for your answer and include any relevant examples from your own knowledge or experience.`,
- model1ac:[`The bar chart compares the percentage of Riverton workers who used five types of transport to get to work in 2000 and 2020.`,
-  `Overall, the car remained the most popular choice in both years, although its share fell considerably, while cycling and rail travel became much more common.`,
-  `In 2000, just over half of workers (52%) drove to work, compared with 20% who took the bus and 12% who went by train. Only 6% cycled, and 10% walked.`,
-  `By 2020, car use had dropped to 38%, a fall of 14 percentage points. Train travel showed the biggest increase, rising from 12% to 20%, and the proportion of cyclists more than doubled, from 6% to 14%. In contrast, bus use declined slightly to 18%, and the share of people who walked stayed the same at 10%.`,
-  `In summary, the figures suggest that people in Riverton moved away from cars towards trains and bicycles over the twenty years.`],
- model1gt:[`Dear Sir or Madam,`,
-  `I am writing to complain about a tablet computer that I bought from your website on 3 November. Unfortunately, it stopped working only four days after it arrived.`,
-  `The screen suddenly went black while I was using it, and it has not switched on since. I have charged it overnight, tried a different charger and followed the reset instructions on your website, but nothing has changed. I also called your customer service line twice, but nobody answered.`,
-  `I would like you to replace the tablet with a new one as soon as possible. If that is not possible, I would like a full refund. I can return the tablet to you at any time, and I have kept the receipt and the box.`,
-  `I look forward to hearing from you soon.`,
-  `Yours faithfully,`,`Alex Brown`],
- model2:[`People disagree about the best age to begin studying a foreign language. While some argue that primary school is ideal, others believe that children should wait until they are older. In my opinion, an early start has clear advantages, provided that the lessons are well designed.`,
-  `Those who favour starting later usually make two points. First, young children are still learning to read and write in their own language, so a second language could confuse them. Second, primary schools often have limited time and resources, and teachers may prefer to concentrate on subjects such as maths and reading. These concerns are understandable, particularly in schools that do not have qualified language teachers.`,
-  `However, I believe that the benefits of an early start are greater. Young children can usually copy new sounds easily, so they are more likely to develop a natural accent than teenagers, who often feel embarrassed when they speak. In addition, children who start early have many more years of study, which makes real fluency far more likely. In several European countries, for example, pupils begin learning English at a very young age, and many of them speak it confidently as teenagers.`,
-  `Of course, early lessons must be enjoyable and practical, with songs, games and simple conversations instead of grammar rules. If this approach is used, children are unlikely to feel pressure or become confused.`,
-  `In conclusion, although there are valid concerns about time and resources, I believe that primary school is the best time to start a foreign language, as long as the teaching suits young learners.`],
- check1:[
-  ['Task achievement','Do you have an overview sentence? Did you select the main features and compare them with figures? Did you avoid giving opinions? Do you have at least 150 words?'],
-  ['Coherence and cohesion','Are there clear paragraphs (introduction, overview, details)? Did you use linking words such as while, whereas, in contrast and overall?'],
-  ['Lexical resource','Did you use different words for change (rise, fall, increase, decline, double)? Did you avoid repeating the same word again and again?'],
-  ['Grammar','Did you use the past tense consistently? Did you check plurals, articles and prepositions (from 12% to 20%)? Did you use some complex sentences?']],
- check2:[
-  ['Task response','Does the introduction give your opinion? Did you discuss both views fairly? Did you give reasons and at least one example? Do you have at least 250 words?'],
-  ['Coherence and cohesion','Does each paragraph have one main idea? Did you use linking words (however, in addition, for example, in conclusion) without overusing them?'],
-  ['Lexical resource','Did you use precise vocabulary instead of simple words like "good" and "bad"? Did you check your spelling?'],
-  ['Grammar','Do you have a mix of simple and complex sentences (although, which, if)? Did you check subject-verb agreement and tenses?']]
-};
-
-const SPEAKING={
- intro:['Good morning. Could you tell me your full name, please?','What should I call you?'],
- part1:[
-  {topic:'Work or studies',qs:['Do you work, or are you a student?','What do you like most about your work or studies?','Is there anything you find difficult about it?','What would you like to do in the future?']},
-  {topic:'Your hometown',qs:['Where is your hometown?','What do you like most about living there?','Has it changed much in the last few years?','Would you recommend it to visitors? Why, or why not?']},
-  {topic:'Free time',qs:['What do you usually do in your free time?','Do you prefer spending time alone or with other people?','Is there a new hobby you would like to try?','How much free time do you have during the week?']}
- ],
- cue:{title:'Describe a place you visited that you would recommend to other people.',say:['where it is','when you went there','what you did there','and explain why you would recommend it.']},
- roundoff:'Would you like to go there again?',
- part3:['Why do people like to visit different places?','How has tourism changed in your country in recent years?','Do you think tourism is good or bad for local communities? Why?','Some people prefer to travel alone, and others prefer to travel in a group. What are the advantages of each?','Should governments limit the number of tourists at famous places?','How do you think travel will change in the future?'],
- criteria:[
-  ['Fluency and coherence','Keep talking without long pauses. Link your ideas with words like because, so, however and for example. Do not worry about small hesitations.'],
-  ['Lexical resource','Talk about familiar topics with some variety. If you forget a word, explain it in other words ("the thing you use to...").'],
-  ['Grammar','Mix short and longer sentences. Use past, present and future forms where they fit. Some mistakes are fine if the meaning is clear.'],
-  ['Pronunciation','Be easy to understand. Stress the important words and let your voice go up and down.']]
-};
-
 const $=(s,r=document)=>r.querySelector(s);
 const $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -505,7 +321,6 @@ function restore(){
     if(el&&'value' in el){el.value=v}
     else{const r=document.querySelector('input[type=radio][name="'+k+'"][value="'+v+'"]');if(r)r.checked=true}
   }
-  $$('textarea.essay').forEach(wc);
 }
 
 function show(id){
@@ -606,76 +421,6 @@ function resetTest(t){
   ST.res[t]=null;save();renderResults();
 }
 
-function timerHTML(id,secs,label){
-  return '<div class="timer" data-id="'+id+'" data-secs="'+secs+'"><b>'+label+'</b><span class="t">'+fmt(secs)+'</span><button class="btn ghost tstart">Start timer</button><button class="btn ghost treset">Reset</button><span class="tmsg" aria-live="polite"></span></div>';
-}
-function initTimers(){
-  $$('.timer').forEach(el=>{
-    const total=+el.dataset.secs;let left=total,h=null;
-    const t=$('.t',el),b=$('.tstart',el),r=$('.treset',el),m=$('.tmsg',el);
-    const draw=()=>{t.textContent=fmt(left);el.classList.toggle('low',left>0&&left<=300)};
-    const stop=()=>{clearInterval(h);h=null;b.textContent=left===total?'Start timer':'Resume'};
-    b.onclick=()=>{
-      if(h){stop();return}
-      if(left<=0)return;
-      b.textContent='Pause';m.textContent='';
-      h=setInterval(()=>{left--;draw();if(left<=0){stop();b.textContent='Start timer';m.textContent='Time is up'}},1000);
-    };
-    r.onclick=()=>{stop();left=total;m.textContent='';draw();b.textContent='Start timer'};
-    draw();
-  });
-}
-
-const P={token:0,paused:false,playing:false,voices:[],sel:'auto',rate:0.95};
-const KEEP=[];
-const HAS_TTS=('speechSynthesis' in window)&&typeof SpeechSynthesisUtterance!=='undefined';
-const FEM=/(female|samantha|susan|kate|serena|karen|moira|tessa|fiona|victoria|zira|hazel|libby|sonia|jenny|aria|emma|amy|joanna|salli|kimberly|ivy|nicole|catherine|allison|ava|olivia|natasha|mia|ruth|stephanie|martha|heera|linda|clara)/i;
-const MAL=/(\bmale\b|daniel|alex|fred|george|ryan|thomas|oliver|david|mark|guy|brian|arthur|matthew|justin|joey|rishi|aaron|james|william|christopher|eric|liam|ravi|sean|rocko|reed)/i;
-function loadVoices(){
-  if(!HAS_TTS)return;
-  P.voices=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));
-}
-function pool(g){
-  const gb=P.voices.filter(v=>/en[-_]GB/i.test(v.lang));
-  const all=gb.concat(P.voices.filter(v=>!gb.includes(v)));
-  return all.filter(v=>g==='f'?FEM.test(v.name):(!FEM.test(v.name)&&MAL.test(v.name)));
-}
-function voiceFor(sp){
-  if(P.sel!=='auto'){const v=P.voices.find(x=>x.name===P.sel);if(v)return v}
-  const p=pool(sp.g);
-  return p.length?p[(sp.slot||0)%p.length]:(P.voices[0]||null);
-}
-function pitchFor(sp){
-  if(P.sel==='auto'&&pool(sp.g).length)return 1;
-  const m=sp.g==='m';
-  return (m?0.8:1.1)+((sp.slot||0)%3)*(m?0.07:-0.06);
-}
-function say(text,sp){
-  return new Promise(res=>{
-    if(!HAS_TTS){res();return}
-    const u=new SpeechSynthesisUtterance(text);
-    const v=voiceFor(sp);
-    if(v){u.voice=v;u.lang=v.lang}else{u.lang='en-GB'}
-    u.pitch=pitchFor(sp);
-    u.rate=Math.max(0.5,Math.min(1.6,P.rate*(sp.rate||1)));
-    KEEP.push(u);
-    let done=false,tm=null;
-    const fin=()=>{if(done)return;done=true;clearTimeout(tm);const i=KEEP.indexOf(u);if(i>=0)KEEP.splice(i,1);res()};
-    u.onend=fin;u.onerror=fin;
-    tm=setTimeout(fin,(text.split(/\s+/).length/(2*u.rate))*1000+6000);
-    try{speechSynthesis.speak(u)}catch(e){fin()}
-  });
-}
-function stopPlayer(){
-  P.token++;P.paused=false;P.playing=false;
-  if(HAS_TTS)try{speechSynthesis.cancel()}catch(e){}
-}
-async function speakOnce(text,who){
-  stopPlayer();loadVoices();await sleep(120);
-  await say(text,who||{g:'f',slot:0});
-}
-const EXAMINER={name:'Examiner',g:'f',slot:0};
-
 function transcriptBlock(s){
   const body=s.transcript.replace(/\n/g, '<br>');
   return '<div class="transcript"><button class="btn ghost showT">Show transcript</button> <span class="note tnote">The transcripts open after you check your answers. Use this button only if you cannot play the audio.</span><div class="tbody" hidden>'+body+'</div></div>';
@@ -692,8 +437,7 @@ function buildListening(){
 }
 
 function buildReading(){
-  let h='<div class="card row" style="justify-content:space-between;padding:10px 16px">'+timerHTML('rd',3600,'Reading')+
-   '<div class="subtabs" data-g="rea" style="margin:0">'+READING.passages.map(p=>'<button class="subtab" data-id="'+p.id+'">Passage '+p.id+' <small>Q'+p.range[0]+'–'+p.range[1]+'</small></button>').join('')+'</div></div>';
+  let h='<div class="subtabs" data-g="rea" style="margin:0 0 14px">'+READING.passages.map(p=>'<button class="subtab" data-id="'+p.id+'">Passage '+p.id+' <small>Q'+p.range[0]+'–'+p.range[1]+'</small></button>').join('')+'</div>';
   READING.passages.forEach(p=>{
     h+='<div class="subpanel" data-g="rea" data-id="'+p.id+'"><div class="split"><div class="pane card passage"><h3>'+p.title+'</h3><p class="muted">'+p.intro+'</p>'+
       p.paras.map(x=>'<p><span class="pl">'+x[0]+'</span>'+x[1]+'</p>').join('')+'</div><div class="pane card">'+p.groups.map(g=>renderGroup('r',g)).join('')+'</div></div></div>';
@@ -701,118 +445,6 @@ function buildReading(){
   $('#p-reading').innerHTML=h+footer('r');
 }
 
-function chartSVG(){
-  const C=WRITING.chart,W=640,H=340,L=48,R=16,T=20,B=70,pw=W-L-R,ph=H-T-B,max=60;
-  let s='<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Bar chart. Percentage of Riverton workers using five ways of travelling to work in 2000 and in 2020.">';
-  for(let v=0;v<=max;v+=10){const y=T+ph-ph*v/max;s+='<line class="axis" x1="'+L+'" x2="'+(W-R)+'" y1="'+y+'" y2="'+y+'"/><text x="'+(L-8)+'" y="'+(y+4)+'" text-anchor="end">'+v+'</text>'}
-  s+='<text x="12" y="'+(T+ph/2)+'" text-anchor="middle" transform="rotate(-90 12 '+(T+ph/2)+')">% of workers</text>';
-  const gw=pw/C.cats.length,bw=gw*0.3;
-  C.cats.forEach((c,i)=>{
-    const cx=L+gw*i+gw/2;
-    [C.y2000[i],C.y2020[i]].forEach((v,k)=>{
-      const x=cx+(k?2:-bw-2),h=ph*v/max,y=T+ph-h;
-      s+='<rect class="bar'+k+'" x="'+x+'" y="'+y+'" width="'+bw+'" height="'+h+'" rx="2"/><text x="'+(x+bw/2)+'" y="'+(y-5)+'" text-anchor="middle">'+v+'%</text>';
-    });
-    s+='<text x="'+cx+'" y="'+(T+ph+20)+'" text-anchor="middle">'+c+'</text>';
-  });
-  const ly=H-16;
-  s+='<rect class="bar0" x="'+(W/2-90)+'" y="'+(ly-10)+'" width="14" height="14" rx="2"/><text x="'+(W/2-70)+'" y="'+(ly+2)+'">2000</text><rect class="bar1" x="'+(W/2+10)+'" y="'+(ly-10)+'" width="14" height="14" rx="2"/><text x="'+(W/2+30)+'" y="'+(ly+2)+'">2020</text></svg>';
-  return s;
-}
-const critTable=rows=>'<div class="tbl-wrap"><table class="tbl"><tbody>'+rows.map(r=>'<tr><td><b>'+r[0]+'</b></td><td>'+r[1]+'</td></tr>').join('')+'</tbody></table></div>';
-function buildWriting(){
-  const W=WRITING;
-  let h='<div class="card">'+timerHTML('wr',3600,'Writing')+'<p class="note" style="margin:8px 0 0">You have 60 minutes. Spend about 20 minutes on Task 1 and 40 minutes on Task 2. Task 2 counts for more of your mark.</p></div>';
-  h+='<div class="subtabs" data-g="wri"><button class="subtab" data-id="1">Task 1</button><button class="subtab" data-id="2">Task 2</button></div>';
-  h+='<div class="subpanel card" data-g="wri" data-id="1"><h3>Writing Task 1</h3>'+
-   '<div class="row" role="radiogroup" aria-label="Task 1 type"><label class="inl"><input type="radio" name="t1mode" value="ac" data-s="1" checked> Academic: describe a chart</label><label class="inl"><input type="radio" name="t1mode" value="gt" data-s="1"> General Training: write a letter</label></div>'+
-   '<p class="note">You should spend about 20 minutes on this task.</p>'+
-   '<div id="t1ac" class="prompt"><p>'+W.t1ac+'</p>'+chartSVG()+'<p>'+W.t1acTask+'</p><p><b>Write at least 150 words.</b></p></div>'+
-   '<div id="t1gt" class="prompt" hidden><p>'+W.t1gt[0]+'</p><p>'+W.t1gt[1]+'</p><ul>'+W.t1gtBullets.map(b=>'<li>'+b+'</li>').join('')+'</ul><p><b>Write at least 150 words.</b> You do not need to write any addresses. Begin your letter with <i>Dear Sir or Madam,</i></p></div>'+
-   '<textarea id="w1" class="essay" data-s="1" placeholder="Type your answer here"></textarea>'+
-   '<p><span class="wc" data-for="w1">0 words</span> <span class="note">· minimum 150</span></p>'+
-   '<details><summary>Show a model answer</summary><div class="dbody model" id="m1ac">'+W.model1ac.map(p=>'<p>'+p+'</p>').join('')+'</div><div class="dbody model" id="m1gt" hidden>'+W.model1gt.map(p=>'<p>'+p+'</p>').join('')+'</div><p class="note">Write your own answer first. A model is one good way to answer, not the only way.</p></details>'+
-   '<details><summary>Check your answer with these questions</summary><div class="dbody">'+critTable(W.check1)+'</div></details></div>';
-  h+='<div class="subpanel card" data-g="wri" data-id="2"><h3>Writing Task 2</h3><p class="note">You should spend about 40 minutes on this task.</p>'+
-   '<div class="prompt"><p>'+W.t2+'</p><p>'+W.t2Task+'</p><p>'+W.t2Extra+'</p><p><b>Write at least 250 words.</b></p></div>'+
-   '<textarea id="w2" class="essay" data-s="1" style="min-height:360px" placeholder="Type your essay here"></textarea>'+
-   '<p><span class="wc" data-for="w2">0 words</span> <span class="note">· minimum 250</span></p>'+
-   '<details><summary>Show a model answer</summary><div class="dbody model">'+W.model2.map(p=>'<p>'+p+'</p>').join('')+'</div></details>'+
-   '<details><summary>Check your answer with these questions</summary><div class="dbody">'+critTable(W.check2)+'</div></details></div>';
-  h+='<div class="card"><h4>Get feedback on your writing</h4><p>Copy both answers and paste them into the chat. Ask for band scores and corrections.</p><div class="row"><button class="btn" id="copyW">Copy both answers</button><span id="copyMsg" class="note" aria-live="polite"></span></div><textarea id="copyBox" readonly hidden style="margin-top:10px;min-height:140px"></textarea></div>';
-  $('#p-writing').innerHTML=h;
-}
-function wc(el){
-  const out=$('.wc[data-for="'+el.id+'"]');if(!out)return;
-  const n=words(el.value),min=+(el.id==='w1'?150:250);
-  out.textContent=n+' words';out.classList.toggle('short',n<min);out.classList.toggle('good',n>=min);
-}
-function setT1mode(){
-  const m=(document.querySelector('input[name="t1mode"]:checked')||{}).value||'ac';
-  $('#t1ac').hidden=m!=='ac';$('#t1gt').hidden=m!=='gt';
-  $('#m1ac').hidden=m!=='ac';$('#m1gt').hidden=m!=='gt';
-}
-async function copyWriting(){
-  const m=(document.querySelector('input[name="t1mode"]:checked')||{}).value;
-  const txt='Writing Task 1 ('+(m==='gt'?'General Training letter':'Academic chart')+'):\n'+$('#w1').value.trim()+'\n\nWriting Task 2:\n'+$('#w2').value.trim();
-  const msg=$('#copyMsg'),box=$('#copyBox');
-  try{await navigator.clipboard.writeText(txt);msg.textContent='Copied. Paste it into the chat.';box.hidden=true}
-  catch(e){box.hidden=false;box.value=txt;box.focus();box.select();msg.textContent='Press Ctrl+C (or Cmd+C) to copy the selected text.'}
-}
-
-const askBtn=(t,label)=>'<button class="btn ghost" data-say="'+esc(t)+'">'+(label||'Hear question')+'</button>';
-function qList(qs){return '<ul class="qlist">'+qs.map(q=>'<li><span>'+q+'</span>'+askBtn(q)+'</li>').join('')+'</ul>'}
-function buildSpeaking(){
-  const S=SPEAKING;
-  let h='<div class="card"><p>Answer out loud. Press <b>Hear question</b> and the examiner voice reads the question. Record yourself on your phone if you can, then listen back. You can also type what you said and send it to me for feedback. The real Speaking test takes 11 to 14 minutes.</p></div>';
-  h+='<div class="subtabs" data-g="spk"><button class="subtab" data-id="1">Part 1</button><button class="subtab" data-id="2">Part 2</button><button class="subtab" data-id="3">Part 3</button><button class="subtab" data-id="4">How you are marked</button></div>';
-  h+='<div class="subpanel card" data-g="spk" data-id="1"><h3>Part 1: Introduction and interview</h3><p class="muted">4 to 5 minutes. Give natural answers of two to four sentences. Say a reason or a small example.</p><h4>Introduction</h4>'+qList(S.intro)+
-    S.part1.map(x=>'<h4 style="margin-top:18px">'+x.topic+'</h4>'+qList(x.qs)).join('')+'</div>';
-  h+='<div class="subpanel card" data-g="spk" data-id="2"><h3>Part 2: Individual long turn</h3><p class="muted">You get 1 minute to prepare and make notes, then speak for 1 to 2 minutes without stopping.</p>'+
-    '<div class="cue"><p><b>'+S.cue.title+'</b></p><p>You should say:</p><ul>'+S.cue.say.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>'+
-    '<h4 style="margin-top:16px">Your notes</h4><textarea id="p2notes" data-s="1" style="min-height:110px" placeholder="Write key words only, not full sentences."></textarea>'+
-    '<div class="row" style="margin-top:12px"><button class="btn" id="p2start">Start Part 2</button><button class="btn ghost" id="p2stop">Stop</button><span id="p2label" class="note">Ready</span></div><p class="bigclock" id="p2disp" aria-live="off">1:00</p>'+
-    '<p class="note">After you finish, the examiner asks one short question: '+askBtn(S.roundoff,'Hear it')+'</p></div>';
-  h+='<div class="subpanel card" data-g="spk" data-id="3"><h3>Part 3: Two-way discussion</h3><p class="muted">4 to 5 minutes. The questions are more abstract. Give your opinion, explain why, and add an example. Aim for four or five sentences.</p>'+qList(S.part3)+'</div>';
-  h+='<div class="subpanel card" data-g="spk" data-id="4"><h3>How Speaking is marked</h3><p>An examiner gives a score for each of these four areas and averages them.</p>'+critTable(S.criteria)+'<p class="note">Tip: Do not memorise long answers. Examiners notice, and it does not help your score.</p></div>';
-  $('#p-speaking').innerHTML=h;
-}
-const p2={h:null,phase:0,left:60};
-function p2draw(){
-  const d=$('#p2disp'),l=$('#p2label');if(!d)return;
-  if(p2.phase===0){l.textContent='Ready';d.textContent='1:00'}
-  else if(p2.phase===1){l.textContent='Preparation time. Make notes.';d.textContent=fmt(p2.left)}
-  else if(p2.phase===2){l.textContent='Speak now. Talk for 1 to 2 minutes.';d.textContent=fmt(p2.left)}
-  else{l.textContent='Time is up. Stop speaking.';d.textContent='0:00'}
-}
-function p2stop(){clearInterval(p2.h);p2.h=null;p2.phase=0;p2.left=60;p2draw()}
-async function p2start(){
-  p2stop();
-  $('#p2label').textContent='The examiner is speaking...';
-  await speakOnce('Now, I am going to give you a topic, and I would like you to talk about it for one to two minutes. Before you talk, you will have one minute to think about what you are going to say. You can make some notes if you wish. Your time starts now.');
-  p2.phase=1;p2.left=60;p2draw();
-  p2.h=setInterval(()=>{
-    p2.left--;
-    if(p2.left<=0){
-      if(p2.phase===1){p2.phase=2;p2.left=120;speakOnce('Your preparation time is over. Please start speaking now.')}
-      else{clearInterval(p2.h);p2.h=null;p2.phase=3;speakOnce('Thank you. '+SPEAKING.roundoff)}
-    }
-    p2draw();
-  },1000);
-}
-
-function bandOpts(){return '<option value="">Choose</option>'+[4,4.5,5,5.5,6,6.5,7,7.5,8,8.5,9].map(b=>'<option value="'+b+'">'+bandTxt(b)+'</option>').join('')}
-function buildResults(){
-  $('#p-results').innerHTML='<div class="card"><h2>Your results</h2><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Paper</th><th class="num">Score</th><th class="num">Band</th><th>Level</th></tr></thead><tbody>'+
-   '<tr><td><b>Listening</b></td><td class="num" id="rs-l">Not checked</td><td class="num" id="bd-l">–</td><td id="cf-l"></td></tr>'+
-   '<tr><td><b>Reading</b></td><td class="num" id="rs-r">Not checked</td><td class="num" id="bd-r">–</td><td id="cf-r"></td></tr>'+
-   '<tr><td><b>Writing</b><br><span class="note">your own estimate</span></td><td class="num">–</td><td class="num"><select id="self-w" data-s="1" aria-label="Writing band estimate">'+bandOpts()+'</select></td><td id="cf-w"></td></tr>'+
-   '<tr><td><b>Speaking</b><br><span class="note">your own estimate</span></td><td class="num">–</td><td class="num"><select id="self-s" data-s="1" aria-label="Speaking band estimate">'+bandOpts()+'</select></td><td id="cf-s"></td></tr>'+
-   '</tbody></table></div><p style="margin-top:14px">Overall band</p><p class="big" id="overall">–</p><p class="note" id="overallNote">Check Listening and Reading, then choose your own estimate for Writing and Speaking.</p></div>'+
-   '<div class="grid2"><div class="card"><h3>Writing and Speaking</h3><p>These two papers need a person to judge them. Be honest with your estimate, and compare your texts with the model answers and the checklists. For real feedback, paste your Writing answers (use the Copy button on the Writing tab) or a typed version of your Speaking answers into the chat.</p></div>'+
-   '<div class="card"><h3>Start again</h3><p>This erases every answer saved in this browser, so you can take the test again from the beginning.</p><button class="btn danger" id="resetAll">Erase all answers</button></div></div>'+
-   '<p class="note">Band scores are approximate. Listening and Reading use the published Academic conversion tables, but this test is unofficial and has not been calibrated against real test papers.</p>';
-}
 function renderResults(){
   if(!$('#rs-l'))return;
   const L=ST.res.l,R=ST.res.r;
@@ -821,26 +453,20 @@ function renderResults(){
     const b=band(tbl,sc);$('#rs-'+k).textContent=sc+' / 40';$('#bd-'+k).textContent=bandTxt(b);$('#cf-'+k).textContent=cefr(b);return b;
   };
   const bl=set('l',L,BL),br=set('r',R,BR);
-  const sw=parseFloat(($('#self-w')||{}).value),ss=parseFloat(($('#self-s')||{}).value);
-  $('#cf-w').textContent=isNaN(sw)?'':cefr(sw);$('#cf-s').textContent=isNaN(ss)?'':cefr(ss);
-  const all=[bl,br,sw,ss];
+  const all=[bl,br];
   if(all.every(x=>x!=null&&!isNaN(x))){
-    const o=Math.round(all.reduce((a,b)=>a+b,0)/4*2)/2;
+    const o=Math.round(all.reduce((a,b)=>a+b,0)/2*2)/2;
     $('#overall').textContent=bandTxt(o)+' (about '+cefr(o)+')';
-    $('#overallNote').textContent='Average of the four papers, rounded to the nearest half band.';
-  }else{$('#overall').textContent='–';$('#overallNote').textContent='Check Listening and Reading, then choose your own estimate for Writing and Speaking.'}
+    $('#overallNote').textContent='Average of the two papers, rounded to the nearest half band.';
+  }else{$('#overall').textContent='–';$('#overallNote').textContent='Check Listening and Reading.'}
 }
 
 function onField(e){
   const el=e.target;if(!el||!el.matches)return;
-  if(el.name==='t1mode')setT1mode();
   if(!el.dataset||el.dataset.s!=='1')return;
   if(el.type==='radio')ST.f[el.name]=el.value;else if(el.id)ST.f[el.id]=el.value;else return;
   save();
-  if(el.classList.contains('essay'))wc(el);
-  if(el.id==='self-w'||el.id==='self-s')renderResults();
 }
-let resetTimer=null;
 document.addEventListener('input',onField);
 document.addEventListener('change',onField);
 document.addEventListener('click',e=>{
@@ -851,24 +477,14 @@ document.addEventListener('click',e=>{
     else{b.dataset.armed='1';b.textContent='Click again to erase';setTimeout(()=>{if(b.dataset.armed){delete b.dataset.armed;b.textContent='Reset answers'}},4000)}
   }
   else if(b.classList.contains('showT')){const x=b.closest('.transcript');b.remove();const n=$('.tnote',x);if(n)n.remove();$('.tbody',x).hidden=false}
-  else if(b.dataset.say)speakOnce(b.dataset.say,EXAMINER);
-  else if(b.id==='copyW')copyWriting();
-  else if(b.id==='p2start')p2start();
-  else if(b.id==='p2stop'){p2stop();stopPlayer()}
   else if(b.id==='goListening')show('listening');
-  else if(b.id==='resetAll'){
-    if(b.dataset.armed){
-      ST={f:{},res:{}};try{localStorage.removeItem(STORE)}catch(x){}
-      stopPlayer();p2stop();buildAll();show('start');
-    }else{b.dataset.armed='1';b.textContent='Click again to erase everything';setTimeout(()=>{if(b.isConnected&&b.dataset.armed){delete b.dataset.armed;b.textContent='Erase all answers'}},4000)}
-  }
 });
 $$('.tab').forEach(b=>b.addEventListener('click',()=>show(b.dataset.tab)));
-if(HAS_TTS){loadVoices();speechSynthesis.onvoiceschanged=loadVoices;setTimeout(loadVoices,800);setTimeout(loadVoices,2500)}
 
 function buildAll(){
-  buildListening();buildReading();buildWriting();buildSpeaking();buildResults();
-  initSub();initTimers();restore();setT1mode();loadVoices();
+  buildListening();buildReading();
+  $('#p-results').innerHTML='<div class="card"><h2>Your results</h2><table class="tbl"><tr><td><b>Listening</b></td><td id="rs-l">Not checked</td><td id="bd-l">–</td><td id="cf-l"></td></tr><tr><td><b>Reading</b></td><td id="rs-r">Not checked</td><td id="bd-r">–</td><td id="cf-r"></td></tr></table><p style="margin-top:14px">Overall band</p><p style="font-size:2rem;font-weight:600" id="overall">–</p></div>';
+  initSub();restore();
   ['l','r'].forEach(t=>{if(ST.res[t]!=null)checkTest(t)});
   renderResults();
 }
