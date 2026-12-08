@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B2 English Practice Tests</title>
+<meta name="description" content="A collection of free, IELTS-style practice tests at CEFR B2 level.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f3f5f8; --surface:#ffffff; --ink:#18212f; --muted:#5b6678; --line:#d9dfe8;
+    --accent:#0e5e8a; --accent-ink:#ffffff; --soft:#e6f0f7;
+    --ok:#1b7a43; --okbg:#e3f4e9; --bad:#b3261e; --badbg:#fbe7e5; --warn:#8a5a00;
+    --sans:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+    --serif:'Source Serif 4',Georgia,'Times New Roman',serif;
+    color-scheme:light;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#0f141b; --surface:#171e28; --ink:#e6ebf2; --muted:#9aa6b8; --line:#2b3544;
+      --accent:#5db4e6; --accent-ink:#0b1620; --soft:#16303f;
+      --ok:#6fd195; --okbg:#143222; --bad:#ff8f86; --badbg:#3a1a18; --warn:#e3b45a;
+      color-scheme:dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0f141b; --surface:#171e28; --ink:#e6ebf2; --muted:#9aa6b8; --line:#2b3544;
+    --accent:#5db4e6; --accent-ink:#0b1620; --soft:#16303f;
+    --ok:#6fd195; --okbg:#143222; --bad:#ff8f86; --badbg:#3a1a18; --warn:#e3b45a;
+    color-scheme:dark;
+  }
+
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans)}
+  h1,h2,h3,h4{text-wrap:balance;line-height:1.25;margin:0 0 .5em}
+  h1{font-size:1.5rem;font-weight:600}
+  h2{font-size:1.3rem;font-weight:600}
+  h3{font-size:1.15rem;font-weight:600}
+  p{margin:0 0 .8em}
+  small,.muted{color:var(--muted)}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  
+  .wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+  .top{padding:22px 0 12px}
+  .top p{margin:0;color:var(--muted);font-size:.9rem}
+  
+  .tabs{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line);margin-bottom:20px}
+  .tabs .wrap{display:flex;gap:2px;overflow-x:auto;align-items:center;justify-content:space-between}
+  .tab{border:0;background:transparent;padding:12px 14px;font:inherit;color:var(--muted);border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap;text-decoration:none}
+  .tab:hover{color:var(--ink);text-decoration:none}
+  .tab[aria-current="page"]{color:var(--ink);border-color:var(--accent);font-weight:600}
+  
+  .test-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+    padding: 20px 0;
+  }
+  
+  .test-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .test-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+  }
+  
+  .test-card h3 {
+    font-size: 1.25rem;
+    margin-bottom: 8px;
+  }
+  
+  .badge {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-bottom: 16px;
+  }
+  .badge.active { background: var(--okbg); color: var(--ok); }
+  .badge.soon { background: var(--soft); color: var(--muted); }
+  
+  .sections-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 20px 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+  .sections-list li { display: flex; align-items: center; gap: 6px; }
+  
+  .btn {
+    display: block;
+    text-align: center;
+    font: inherit;
+    font-weight: 600;
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: var(--accent-ink);
+    cursor: pointer;
+    margin-top: auto;
+    text-decoration: none;
+  }
+  .btn:hover { filter: brightness(1.05); text-decoration: none; }
+  .btn.disabled { background: var(--soft); border-color: var(--line); color: var(--muted); cursor: not-allowed; }
+  
+  .foot{padding:28px 16px 48px;color:var(--muted);font-size:.88rem;text-align:center}
+  .foot p{margin:0 0 6px}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <h1>B2 English Practice Tests</h1>
+  <p>Choose a test to begin · IELTS-style format · Free &amp; offline</p>
+</div></header>
+
+<nav class="tabs" aria-label="Site">
+  <div class="wrap">
+    <div class="row" style="display:flex;gap:2px;">
+      <a class="tab" href="index.html" aria-current="page">Home</a>
+      <a class="tab" href="practice.html">Test 1</a>
+      <a class="tab" href="test2.html">Test 2</a>
+    </div>
+    <button class="tab" id="themeBtn" type="button" aria-label="Toggle dark mode">◐ Theme</button>
+  </div>
+</nav>
+
+<main class="wrap">
+  
+  <div class="test-grid">
+    
+    <!-- TEST 1 -->
+    <div class="test-card">
+      <h3>Test 1: Cambridge 8</h3>
+      <span class="badge active">Available</span>
+      
+      <ul class="sections-list">
+        <li>🎧 Listening</li>
+        <li>📖 Reading</li>
+        <li>✍️ Writing</li>
+        <li>🗣️ Speaking</li>
+      </ul>
+      
+      <a href="practice.html" class="btn">Start Test 1</a>
+    </div>
+
+    <!-- TEST 2 -->
+    <div class="test-card">
+      <h3>Test 2: Cambridge 21</h3>
+      <span class="badge active">Available</span>
+      
+      <ul class="sections-list">
+        <li>🎧 Listening</li>
+        <li>📖 Reading</li>
+        <li>✍️ Writing</li>
+        <li>🗣️ Speaking</li>
+      </ul>
+      
+      <a href="test2.html" class="btn">Start Test 2</a>
+    </div>
+
+    <!-- TEST 3 (Заглушка) -->
+    <div class="test-card">
+      <h3>Test 3: Coming Soon</h3>
+      <span class="badge soon">Coming Soon</span>
+      
+      <ul class="sections-list">
+        <li>🎧 Listening</li>
+        <li>📖 Reading</li>
+        <li>✍️ Writing</li>
+        <li>🗣️ Speaking</li>
+      </ul>
+      
+      <a href="#" class="btn disabled" onclick="return false;">Not Ready</a>
+    </div>
+
+  </div>
+
+</main>
+
+<footer class="foot">
+  <p>Unofficial practice material · Not connected with the IELTS owners</p>
+</footer>
+
+<script>
+  (function(){
+    var root=document.documentElement, btn=document.getElementById('themeBtn');
+    var saved=null;
+    try{saved=localStorage.getItem('b2-theme')}catch(e){}
+    if(saved==='dark'||saved==='light')root.setAttribute('data-theme',saved);
+    btn.addEventListener('click',function(){
+      var cur=root.getAttribute('data-theme');
+      if(!cur){cur=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
+      var next=cur==='dark'?'light':'dark';
+      root.setAttribute('data-theme',next);
+      try{localStorage.setItem('b2-theme',next)}catch(e){}
+    });
+  })();
+</script>
+</body>
+</html>
