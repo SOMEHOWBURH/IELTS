@@ -28,7 +28,6 @@
   <a href="index.html" style="color:var(--accent);text-decoration:none">← Back to Home</a>
   <h1 style="margin-top:20px">My Profile</h1>
 
-  <!-- ФОРМА ВХОДА/РЕГИСТРАЦИИ -->
   <div class="card" id="authSection">
     <h2>Sign In / Sign Up</h2>
     <p class="err" id="authError"></p>
@@ -38,7 +37,6 @@
     <button class="btn ghost" id="signupBtn" style="margin-top:10px;width:100%">Create Account</button>
   </div>
 
-  <!-- ЛИЧНЫЙ КАБИНЕТ (Показывается после входа) -->
   <div class="card hidden" id="dashboardSection">
     <div style="display:flex;justify-content:space-between;align-items:center">
       <h2>Your Results</h2>
@@ -56,55 +54,51 @@
 </div>
 
 <script>
-  // Исправленный URL (без /rest/v1/)
   const SUPABASE_URL = 'https://agyhqjwkbsckvhnqwiho.supabase.co'; 
   const SUPABASE_KEY = 'sb_publishable_jYydMTZasbKgfYCnhIDvSg_P9loc_Bs';
   
-  const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  // ИСПРАВЛЕНО: используем supabaseClient вместо supabase
+  const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
   const authSection = document.getElementById('authSection');
   const dashboardSection = document.getElementById('dashboardSection');
   const authError = document.getElementById('authError');
 
-  // Регистрация
   document.getElementById('signupBtn').addEventListener('click', async () => {
     const email = document.getElementById('email').value;
     const password = document.getElementById('password').value;
     authError.textContent = '';
     
-    const { error } = await supabase.auth.signUp({ email, password });
+    const { error } = await supabaseClient.auth.signUp({ email, password });
     if (error) authError.textContent = error.message;
     else alert('Account created! You can now log in.');
   });
 
-  // Вход
   document.getElementById('loginBtn').addEventListener('click', async () => {
     const email = document.getElementById('email').value;
     const password = document.getElementById('password').value;
     authError.textContent = '';
     
-    const { error } = await supabase.auth.signInWithPassword({ email, password });
+    const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
     if (error) authError.textContent = error.message;
     else showDashboard();
   });
 
-  // Выход
   document.getElementById('logoutBtn').addEventListener('click', async () => {
-    await supabase.auth.signOut();
+    await supabaseClient.auth.signOut();
     dashboardSection.classList.add('hidden');
     authSection.classList.remove('hidden');
   });
 
-  // Загрузка результатов
   async function showDashboard() {
-    const { data: { user } } = await supabase.auth.getUser();
+    const { data: { user } } = await supabaseClient.auth.getUser();
     if (!user) return;
 
     authSection.classList.add('hidden');
     dashboardSection.classList.remove('hidden');
     document.getElementById('userEmail').textContent = 'Logged in as: ' + user.email;
 
-    const { data, error } = await supabase
+    const { data, error } = await supabaseClient
       .from('results')
       .select('*')
       .order('created_at', { ascending: false });
@@ -123,8 +117,7 @@
     });
   }
 
-  // Проверка сессии при загрузке
-  supabase.auth.onAuthStateChange((event, session) => {
+  supabaseClient.auth.onAuthStateChange((event, session) => {
     if (session) showDashboard();
   });
 </script>
