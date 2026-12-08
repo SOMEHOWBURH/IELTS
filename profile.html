@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Profile - B2 English Practice</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+  :root{--bg:#f3f5f8;--surface:#fff;--ink:#18212f;--muted:#5b6678;--line:#d9dfe8;--accent:#0e5e8a;--accent-ink:#fff;--sans:'IBM Plex Sans',system-ui,sans-serif}
+  @media(prefers-color-scheme:dark){:root{--bg:#0f141b;--surface:#171e28;--ink:#e6ebf2;--muted:#9aa6b8;--line:#2b3544;--accent:#5db4e6;--accent-ink:#0b1620}}
+  *{box-sizing:border-box}body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);margin:0}
+  .wrap{max-width:800px;margin:40px auto;padding:0 16px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:24px;margin-bottom:20px}
+  h1,h2{margin-top:0}
+  input{width:100%;padding:10px;margin-bottom:12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit}
+  .btn{background:var(--accent);color:var(--accent-ink);border:0;padding:10px 16px;border-radius:6px;font-weight:600;cursor:pointer;width:100%;font:inherit}
+  .btn:hover{opacity:0.9}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent);width:auto}
+  .tbl{width:100%;border-collapse:collapse;margin-top:16px}
+  .tbl th,.tbl td{border-bottom:1px solid var(--line);padding:10px;text-align:left}
+  .hidden{display:none}
+  .err{color:#b3261e;font-size:0.9rem;margin-bottom:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a href="index.html" style="color:var(--accent);text-decoration:none">← Back to Home</a>
+  <h1 style="margin-top:20px">My Profile</h1>
+
+  <!-- ФОРМА ВХОДА/РЕГИСТРАЦИИ -->
+  <div class="card" id="authSection">
+    <h2>Sign In / Sign Up</h2>
+    <p class="err" id="authError"></p>
+    <input type="email" id="email" placeholder="Email address">
+    <input type="password" id="password" placeholder="Password">
+    <button class="btn" id="loginBtn">Log In</button>
+    <button class="btn ghost" id="signupBtn" style="margin-top:10px;width:100%">Create Account</button>
+  </div>
+
+  <!-- ЛИЧНЫЙ КАБИНЕТ (Показывается после входа) -->
+  <div class="card hidden" id="dashboardSection">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h2>Your Results</h2>
+      <button class="btn ghost" id="logoutBtn">Log Out</button>
+    </div>
+    <p class="muted" id="userEmail"></p>
+    
+    <table class="tbl">
+      <thead><tr><th>Date</th><th>Test</th><th>Score</th></tr></thead>
+      <tbody id="resultsBody">
+        <tr><td colspan="3" class="muted">Loading...</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+  const SUPABASE_URL = 'https://agyhqjwkbsckvhnqwiho.supabase.co/rest/v1/'; 
+  const SUPABASE_KEY = 'sb_publishable_jYydMTZasbKgfYCnhIDvSg_P9loc_Bs';
+  
+  const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  const authSection = document.getElementById('authSection');
+  const dashboardSection = document.getElementById('dashboardSection');
+  const authError = document.getElementById('authError');
+
+  document.getElementById('signupBtn').addEventListener('click', async () => {
+    const email = document.getElementById('email').value;
+    const password = document.getElementById('password').value;
+    authError.textContent = '';
+    
+    const { error } = await supabase.auth.signUp({ email, password });
+    if (error) authError.textContent = error.message;
+    else alert('Account created! You can now log in.');
+  });
+
+  document.getElementById('loginBtn').addEventListener('click', async () => {
+    const email = document.getElementById('email').value;
+    const password = document.getElementById('password').value;
+    authError.textContent = '';
+    
+    const { error } = await supabase.auth.signInWithPassword({ email, password });
+    if (error) authError.textContent = error.message;
+    else showDashboard();
+  });
+
+  document.getElementById('logoutBtn').addEventListener('click', async () => {
+    await supabase.auth.signOut();
+    dashboardSection.classList.add('hidden');
+    authSection.classList.remove('hidden');
+  });
+
+
+  async function showDashboard() {
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) return;
+
+    authSection.classList.add('hidden');
+    dashboardSection.classList.remove('hidden');
+    document.getElementById('userEmail').textContent = 'Logged in as: ' + user.email;
+
+    // Получаем результаты из базы
+    const { data, error } = await supabase
+      .from('results')
+      .select('*')
+      .order('created_at', { ascending: false });
+
+    const tbody = document.getElementById('resultsBody');
+    tbody.innerHTML = '';
+
+    if (error || !data || data.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="3" class="muted">No results yet. Go take a test!</td></tr>';
+      return;
+    }
+
+    data.forEach(row => {
+      const date = new Date(row.created_at).toLocaleDateString();
+      tbody.innerHTML += `<tr><td>${date}</td><td>${row.test_name}</td><td><b>${row.score}/40</b></td></tr>`;
+    });
+  }
+
+  supabase.auth.onAuthStateChange((event, session) => {
+    if (session) showDashboard();
+  });
+</script>
+</body>
+</html>
