@@ -3,216 +3,877 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>B2 English Practice Tests</title>
-<meta name="description" content="A collection of free, IELTS-style practice tests at CEFR B2 level.">
+<title>B2 English Practice Test - Test 2</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --bg:#f3f5f8; --surface:#ffffff; --ink:#18212f; --muted:#5b6678; --line:#d9dfe8;
-    --accent:#0e5e8a; --accent-ink:#ffffff; --soft:#e6f0f7;
-    --ok:#1b7a43; --okbg:#e3f4e9; --bad:#b3261e; --badbg:#fbe7e5; --warn:#8a5a00;
-    --sans:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
-    --serif:'Source Serif 4',Georgia,'Times New Roman',serif;
-    color-scheme:light;
-  }
-  @media (prefers-color-scheme: dark){
-    :root:not([data-theme="light"]){
-      --bg:#0f141b; --surface:#171e28; --ink:#e6ebf2; --muted:#9aa6b8; --line:#2b3544;
-      --accent:#5db4e6; --accent-ink:#0b1620; --soft:#16303f;
-      --ok:#6fd195; --okbg:#143222; --bad:#ff8f86; --badbg:#3a1a18; --warn:#e3b45a;
-      color-scheme:dark;
-    }
-  }
-  :root[data-theme="dark"]{
+:root{
+  --bg:#f3f5f8; --surface:#ffffff; --ink:#18212f; --muted:#5b6678; --line:#d9dfe8;
+  --accent:#0e5e8a; --accent-ink:#ffffff; --soft:#e6f0f7;
+  --ok:#1b7a43; --okbg:#e3f4e9; --bad:#b3261e; --badbg:#fbe7e5; --warn:#8a5a00;
+  --c1:#8e9bb0; --c2:#0e5e8a;
+  --sans:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --serif:'Source Serif 4',Georgia,'Times New Roman',serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
     --bg:#0f141b; --surface:#171e28; --ink:#e6ebf2; --muted:#9aa6b8; --line:#2b3544;
     --accent:#5db4e6; --accent-ink:#0b1620; --soft:#16303f;
     --ok:#6fd195; --okbg:#143222; --bad:#ff8f86; --badbg:#3a1a18; --warn:#e3b45a;
-    color-scheme:dark;
+    --c1:#6f7d93; --c2:#5db4e6; color-scheme:dark;
   }
-
-  *{box-sizing:border-box}
-  html,body{margin:0}
-  body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans)}
-  h1,h2,h3,h4{text-wrap:balance;line-height:1.25;margin:0 0 .5em}
-  h1{font-size:1.5rem;font-weight:600}
-  h2{font-size:1.3rem;font-weight:600}
-  h3{font-size:1.15rem;font-weight:600}
-  p{margin:0 0 .8em}
-  small,.muted{color:var(--muted)}
-  a{color:var(--accent);text-decoration:none}
-  a:hover{text-decoration:underline}
-  
-  .wrap{max-width:1080px;margin:0 auto;padding:0 16px}
-  .top{padding:22px 0 12px}
-  .top p{margin:0;color:var(--muted);font-size:.9rem}
-  
-  .tabs{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line);margin-bottom:20px}
-  .tabs .wrap{display:flex;gap:2px;overflow-x:auto;align-items:center;justify-content:space-between}
-  .tab{border:0;background:transparent;padding:12px 14px;font:inherit;color:var(--muted);border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap;text-decoration:none}
-  .tab:hover{color:var(--ink);text-decoration:none}
-  .tab[aria-current="page"]{color:var(--ink);border-color:var(--accent);font-weight:600}
-  
-  .test-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 20px;
-    padding: 20px 0;
-  }
-  
-  .test-card {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    padding: 20px;
-    display: flex;
-    flex-direction: column;
-    transition: transform 0.2s, box-shadow 0.2s;
-  }
-  .test-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
-  }
-  
-  .test-card h3 {
-    font-size: 1.25rem;
-    margin-bottom: 8px;
-  }
-  
-  .badge {
-    display: inline-block;
-    font-size: 0.75rem;
-    font-weight: 600;
-    padding: 2px 8px;
-    border-radius: 999px;
-    margin-bottom: 16px;
-  }
-  .badge.active { background: var(--okbg); color: var(--ok); }
-  .badge.soon { background: var(--soft); color: var(--muted); }
-  
-  .sections-list {
-    list-style: none;
-    padding: 0;
-    margin: 0 0 20px 0;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-    font-size: 0.9rem;
-    color: var(--muted);
-  }
-  .sections-list li { display: flex; align-items: center; gap: 6px; }
-  
-  .btn {
-    display: block;
-    text-align: center;
-    font: inherit;
-    font-weight: 600;
-    padding: 10px 14px;
-    border-radius: 8px;
-    border: 1px solid var(--accent);
-    background: var(--accent);
-    color: var(--accent-ink);
-    cursor: pointer;
-    margin-top: auto;
-    text-decoration: none;
-  }
-  .btn:hover { filter: brightness(1.05); text-decoration: none; }
-  .btn.disabled { background: var(--soft); border-color: var(--line); color: var(--muted); cursor: not-allowed; }
-  
-  .foot{padding:28px 16px 48px;color:var(--muted);font-size:.88rem;text-align:center}
-  .foot p{margin:0 0 6px}
+}
+:root[data-theme="dark"]{
+  --bg:#0f141b; --surface:#171e28; --ink:#e6ebf2; --muted:#9aa6b8; --line:#2b3544;
+  --accent:#5db4e6; --accent-ink:#0b1620; --soft:#16303f;
+  --ok:#6fd195; --okbg:#143222; --bad:#ff8f86; --badbg:#3a1a18; --warn:#e3b45a;
+  --c1:#6f7d93; --c2:#5db4e6; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans)}
+h1,h2,h3,h4,h5,h6{text-wrap:balance;line-height:1.25;margin:0 0 .5em}
+h1{font-size:1.5rem;font-weight:600} h2{font-size:1.3rem;font-weight:600} h3{font-size:1.15rem;font-weight:600}
+h4{font-size:1rem;font-weight:600;margin-bottom:.25em} h5{font-size:.95rem;font-weight:600;margin:.8em 0 .4em} h6{font-size:.9rem;font-weight:600;margin:.9em 0 .3em;color:var(--accent)}
+p{margin:0 0 .8em}
+small,.muted{color:var(--muted)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+.top{padding:18px 0 10px}
+.top p{margin:0;color:var(--muted);font-size:.9rem}
+.tabs{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:2px;overflow-x:auto}
+.tab{border:0;background:transparent;padding:12px 16px;font:inherit;color:var(--muted);border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap; text-decoration: none;}
+.tab[aria-selected="true"]{color:var(--ink);border-color:var(--accent);font-weight:600}
+.tab:hover{color:var(--ink)}
+.panel{padding:20px 0 70px}
+.panel[hidden],.subpanel[hidden]{display:none}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:14px}
+.subtabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+.subtab{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 14px;font:inherit;cursor:pointer}
+.subtab small{margin-left:4px}
+.subtab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.subtab[aria-selected="true"] small{color:inherit;opacity:.85}
+.btn{font:inherit;font-weight:600;padding:8px 14px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);cursor:pointer; text-decoration: none; display: inline-block;}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.danger{border-color:var(--bad);color:var(--bad);background:transparent}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.audiobar{position:sticky;top:49px;z-index:20;padding:12px 16px}
+@media (max-height:720px){.audiobar{position:static}}
+.audiobar details{margin:0}
+.audiobar .row{margin-bottom:6px}
+.audiobar .row:last-child{margin-bottom:0}
+#status{font-weight:500}
+label.inl{display:inline-flex;gap:6px;align-items:center;font-size:.9rem;color:var(--muted)}
+select,input[type=text],textarea{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px}
+select{padding:5px 8px;max-width:100%}
+input.gap{width:min(220px,60vw);padding:5px 8px;border-bottom:2px solid var(--ink);border-radius:4px}
+textarea{width:100%;padding:12px;line-height:1.55}
+textarea.essay{min-height:280px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+.split .card{margin-bottom:0}
+@media (min-width:901px){.split .pane{max-height:max(380px,calc(100vh - 290px));overflow:auto}}
+@media (max-width:900px){.split{grid-template-columns:1fr}}
+.passage{font-family:var(--serif);font-size:1.08rem;line-height:1.65}
+.passage h3{font-family:var(--sans)}
+.passage .muted{font-family:var(--sans);font-size:.9rem}
+.pl{font-family:var(--sans);font-weight:600;color:var(--accent);margin-right:8px}
+.qgroup{margin:0 0 24px}
+.inst{color:var(--muted);font-size:.92rem}
+.optbox{border:1px solid var(--line);border-radius:8px;padding:10px 14px;background:var(--soft);margin:8px 0 12px;font-size:.95rem}
+.optbox ul{margin:6px 0 0;padding:0;list-style:none}
+.optbox li{margin:2px 0}
+.qn{display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 4px;border-radius:6px;background:var(--ink);color:var(--bg);font-weight:600;font-size:.8rem;margin:0 8px 0 3px;font-variant-numeric:tabular-nums}
+.gaps p{margin:0 0 10px}
+.qitem{padding:10px 12px;border:1px solid transparent;border-radius:8px;margin-bottom:6px}
+.qitem p{margin:0 0 4px}
+.qitem.row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center}
+.qitem.row .reveal,.qitem.row .tick{grid-column:2 / 4;margin-left:0}
+.opt{display:flex;gap:8px;align-items:flex-start;padding:5px 8px;border-radius:6px;cursor:pointer}
+.opt:hover{background:var(--soft)}
+.opt input{margin-top:5px}
+.qitem.ok{background:var(--okbg);border-color:var(--ok)}
+.qitem.bad{background:var(--badbg);border-color:var(--bad)}
+.qa.ok input{border-color:var(--ok);background:var(--okbg)}
+.qa.bad input{border-color:var(--bad);background:var(--badbg)}
+.reveal{color:var(--bad);font-weight:600;font-size:.9rem;margin-left:8px}
+.tick{color:var(--ok);font-weight:700;margin-left:6px}
+.panelfoot{position:sticky;bottom:0;z-index:15;background:var(--bg);border-top:1px solid var(--line);padding:10px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.score{font-weight:600}
+.timer{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.timer .t{font-size:1.6rem;font-weight:600;font-variant-numeric:tabular-nums;min-width:4.2ch}
+.timer.low .t{color:var(--bad)}
+.tmsg{color:var(--bad);font-weight:600}
+.transcript{margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}
+.transcript .tbody{font-size:.95rem}
+.transcript .tbody p{margin:0 0 .5em}
+.wc{font-variant-numeric:tabular-nums;font-weight:600}
+.wc.short{color:var(--warn)}
+.wc.good{color:var(--ok)}
+.chart{width:100%;height:auto;max-width:640px;display:block;margin:10px 0}
+.chart text{fill:var(--ink);font:12px var(--sans)}
+.chart .axis{stroke:var(--line);stroke-width:1}
+.chart .bar0{fill:var(--c1)} .chart .bar1{fill:var(--c2)}
+.prompt{border-left:4px solid var(--accent);padding:4px 0 4px 14px;margin:0 0 12px}
+.prompt p{margin:0 0 .5em}
+details{margin:10px 0}
+details>summary{cursor:pointer;font-weight:600;color:var(--accent)}
+details .dbody{padding:8px 0 0}
+.model p{margin:0 0 .7em}
+.tbl{width:100%;border-collapse:collapse;font-size:.95rem}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.tbl th{font-weight:600;color:var(--muted);font-size:.85rem}
+.tbl td.num,.tbl th.num{text-align:right;font-variant-numeric:tabular-nums}
+.tbl-wrap{overflow-x:auto}
+.cue{border:2px solid var(--ink);border-radius:8px;padding:14px 18px;max-width:520px;background:var(--surface)}
+.cue ul{margin:.3em 0 0;padding-left:1.2em}
+.bigclock{font-size:2.2rem;font-weight:600;font-variant-numeric:tabular-nums}
+.qlist{list-style:none;margin:0;padding:0}
+.qlist li{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.qlist li span{flex:1}
+.big{font-size:2rem;font-weight:600;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:.85rem;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:760px){.grid2{grid-template-columns:1fr}}
+.note{font-size:.88rem;color:var(--muted)}
+audio{width:100%; margin-top:10px;}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-
 <header class="top"><div class="wrap">
-  <h1>B2 English Practice Tests</h1>
-  <p>Choose a test to begin · IELTS-style format · Free &amp; offline</p>
+  <h1>B2 English Practice Test - Test 2</h1>
+  <p>IELTS-style format · Academic · Unofficial practice material</p>
 </div></header>
-
-<nav class="tabs" aria-label="Site">
-  <div class="wrap">
-    <div class="row" style="display:flex;gap:2px;">
-      <a class="tab" href="index.html" aria-current="page">Home</a>
-      <a class="tab" href="practice.html">Test 1</a>
-      <a class="tab" href="test2.html">Test 2</a>
-    </div>
-    <button class="tab" id="themeBtn" type="button" aria-label="Toggle dark mode">◐ Theme</button>
-  </div>
-</nav>
-
+<nav class="tabs" aria-label="Test papers"><div class="wrap" role="tablist">
+  <a class="tab" href="index.html">← Back to Home</a>
+  <button class="tab" role="tab" data-tab="start" aria-selected="true">Start</button>
+  <button class="tab" role="tab" data-tab="listening" aria-selected="false">Listening</button>
+  <button class="tab" role="tab" data-tab="reading" aria-selected="false">Reading</button>
+  <button class="tab" role="tab" data-tab="writing" aria-selected="false">Writing</button>
+  <button class="tab" role="tab" data-tab="speaking" aria-selected="false">Speaking</button>
+  <button class="tab" role="tab" data-tab="results" aria-selected="false">Results</button>
+</div></nav>
 <main class="wrap">
-  
-  <div class="test-grid">
-    
-    <!-- TEST 1 -->
-    <div class="test-card">
-      <h3>Test 1: Cambridge 8</h3>
-      <span class="badge active">Available</span>
-      
-      <ul class="sections-list">
-        <li>🎧 Listening</li>
-        <li>📖 Reading</li>
-        <li>✍️ Writing</li>
-        <li>🗣️ Speaking</li>
-      </ul>
-      
-      <a href="practice.html" class="btn">Start Test 1</a>
-    </div>
-
-    <!-- TEST 2 -->
-    <div class="test-card">
-      <h3>Test 2: Cambridge 21</h3>
-      <span class="badge active">Available</span>
-      
-      <ul class="sections-list">
-        <li>🎧 Listening</li>
-        <li>📖 Reading</li>
-        <li>✍️ Writing</li>
-        <li>🗣️ Speaking</li>
-      </ul>
-      
-      <a href="test2.html" class="btn">Start Test 2</a>
-    </div>
-
-    <!-- TEST 3 (Заглушка) -->
-    <div class="test-card">
-      <h3>Test 3: Coming Soon</h3>
-      <span class="badge soon">Coming Soon</span>
-      
-      <ul class="sections-list">
-        <li>🎧 Listening</li>
-        <li>📖 Reading</li>
-        <li>✍️ Writing</li>
-        <li>🗣️ Speaking</li>
-      </ul>
-      
-      <a href="#" class="btn disabled" onclick="return false;">Not Ready</a>
-    </div>
-
+<section class="panel" id="p-start">
+  <div class="card">
+    <h2>Test 2 Overview</h2>
+    <p>This test features authentic Cambridge audio for the Listening section. The Reading, Writing, and Speaking sections are kept from Test 1 for now.</p>
+    <div class="row"><button class="btn" id="goListening">Start Listening</button></div>
   </div>
-
+</section>
+<section class="panel" id="p-listening" hidden></section>
+<section class="panel" id="p-reading" hidden></section>
+<section class="panel" id="p-writing" hidden></section>
+<section class="panel" id="p-speaking" hidden></section>
+<section class="panel" id="p-results" hidden></section>
 </main>
-
-<footer class="foot">
-  <p>Unofficial practice material · Not connected with the IELTS owners</p>
-</footer>
-
 <script>
-  (function(){
-    var root=document.documentElement, btn=document.getElementById('themeBtn');
-    var saved=null;
-    try{saved=localStorage.getItem('b2-theme')}catch(e){}
-    if(saved==='dark'||saved==='light')root.setAttribute('data-theme',saved);
-    btn.addEventListener('click',function(){
-      var cur=root.getAttribute('data-theme');
-      if(!cur){cur=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
-      var next=cur==='dark'?'light':'dark';
-      root.setAttribute('data-theme',next);
-      try{localStorage.setItem('b2-theme',next)}catch(e){}
+/* ================= LISTENING DATA (Cambridge 21 Test 3) ================= */
+const LISTENING={sections:[
+{id:1,range:[1,10],theme:'Ferry to Shetland Islands',
+ audio:'assets/audio/t2_s1.mp3',
+ transcript:`TAMMY: You know when you went to the Shetland Islands last year, Paul? Did you go by ferry or did you fly? 
+PAUL: We went by ferry, Tammy. I prefer driving to flying – the journey feels like part of the holiday. 
+TAMMY: Mmm. Which ferry company did you use? 
+PAUL: There's only one – it's called Northern Ferries. The ferries all leave from Aberdeen. 
+TAMMY: How frequent are they? 
+PAUL: The service is pretty limited – there's only one ferry leaving every evening in summer anyway, seven days a week – I'm not sure about the winter months. They may only run on four or five days then. 
+TAMMY: OK. So it's an overnight trip. I quite like that idea. Leaving at night and waking up as you arrive on the island. Can you remember how much you paid for your tickets? 
+PAUL: They were really cheap and four people and a car worked out at just under £250. 
+TAMMY: Really? I was expecting it to be more like £400 during the peak season. 
+PAUL: So was I. It's great value. It's a good idea to book in advance because I think they get booked up quite quickly – especially during the school holidays. 
+TAMMY: Yes, I suppose so. I'm just not 100% sure of our plans yet. What if I had to cancel? 
+PAUL: That could be a problem. I don't think it's their policy to give refunds – just a voucher – which you can use at a later date. But you have to cancel a month in advance to get that. 
+TAMMY: Right. Well we need to make up our minds quickly then. 
+PAUL: You'd want to book a cabin too. We booked too late to get a cabin with a window. They're more expensive but much nicer than the inner cabins. You don't have to book a cabin at all but I think it's worth paying for. They also have luxury cabins, which are only for two people and have a TV – but I wouldn't bother with those. 
+TAMMY: No, I agree. 
+PAUL: The only other thing I can think of is to make sure you bring snacks for the kids. The selection on board is quite limited and not that healthy either. 
+TAMMY: Mmm. What about wifi on board? Is that any good? 
+PAUL: Not really. So it's best to bring some books for them. 
+TAMMY: OK. We may need to bring the dog if I can't get anyone to look after him. 
+PAUL: We brought ours and it was fine. The kennels on board are OK – they're quite big – you just need to provide a blanket. 
+TAMMY: Uhuh. Sounds good. 
+PAUL: It was all very easy really – and it was quite an adventure for the kids. They loved being on the sea at night and in the morning keeping a lookout for dolphins – we saw loads. 
+TAMMY: Oh, the kids would love that! 
+PAUL: One other thing. We arrived in Aberdeen hours before the ferry was due to leave so we decided to go somewhere else rather than hang around at the port for so long. 
+TAMMY: Where did you go? 
+PAUL: Drum Castle. 
+TAMMY: I've never heard of it. Is that spelt like the instrument? 
+PAUL: Yeah. It's really worth visiting. It's got an impressive tower and beautiful gardens and ancient woodland. 
+TAMMY: Sounds lovely. Does it have a restaurant? 
+PAUL: It's only got a coffee shop – no restaurant. We looked up restaurants in the area and found an Italian one in a village nearby.`,
+ groups:[{kind:'gaps',from:1,to:10,title:'Ferry to Shetland Islands',
+  inst:'Complete the notes below. Write <b>ONE WORD AND/OR A NUMBER</b> for each answer.',
+  lines:[
+   '- Name of ferry company: [[1]] Ferries',
+   '- Ferries depart seven times per [[2]] in summer',
+   '- Cost for four people with car: a little less than £ [[3]]',
+   '- Cancellation policy: receive a [[4]] (if cancelled a month in advance)',
+   '# Advice',
+   '- Cabins:',
+   '  - book one with a [[5]]',
+   '  - luxury cabins have a TV',
+   '- Bring snacks and [[6]] for the children',
+   '- A [[7]] is required for the dog kennels',
+   '- Try to see [[8]] in the morning',
+   '- If time, visit [[9]] Castle',
+   '- The [[10]] restaurant in a nearby village is recommended'
+  ]}]
+},
+{id:2,range:[11,20],theme:'Advice on starting a street food business',
+ audio:'assets/audio/t2_s2.mp3',
+ transcript:`Good evening everyone. My name's Jon and I run Veg Out, a street food business selling vegan food. Since 2012 I've been travelling all around the country cooking vegan food in my converted van and selling it at all kinds of outdoor events. I'm here to give you some advice based on my experience. 
+The good news is that there's never been a better time to start your own street food business. Street food continues to grow in popularity. I think there are a couple of reasons for this. The first is that street food is a reaction against fast food. Street food ranges from high quality burgers to vegan curries and everything in between. But while fast food is cheap and easy to find, it's not particularly good for you. It's also the same everywhere. What you get with street food on the other hand is something different. People like the idea of trying something they can't get anywhere else. They also like seeing food prepared in front of them and which hasn't come straight out of a freezer. 
+You need to think about the best place to sell your street food. People always think music festivals are an obvious place to start but the cost of renting a space can be huge. And there's always a lot of competition. Food markets, on the other hand, are great because customers are always really interested in food and give great feedback. And if you can get a spot in your local park – fantastic. Usually very relaxed but with lots of customers passing by. Once you get established you'll start getting asked to do parties – which can be really challenging but lots of fun. Having street food at weddings has become quite fashionable too – but you need to really know what you're doing as everything needs to be perfect. 
+Setting up a street food business costs a lot less than opening a restaurant or café but you'll have to buy some basic equipment. I'd try to get things like hobs and fridges second hand if you can. You can replace them with better quality stuff if your business takes off. Renting is another option but you'll end up spending more money rather than saving it. 
+You've probably got a good idea about the food you're planning to sell. I expect you've done some research to find out if anyone else is selling a similar product. And you'll have thought about any possible allergies to nuts or eggs etc. But there's one thing people don't always think about and that's how you're going to serve it. On a plate? In a bag? Will you provide a fork? Will it all be easily recyclable or reusable? It's got to be easy to eat and look attractive or customers won't come back. 
+Once you get started, you should be prepared for things to go wrong. Every business faces problems and here are a few examples from street food businesses that I know. 
+My friends who run Thai Basil started by juggling their street food business with their day jobs in a restaurant. Their work-life balance was non-existent as they were working til midnight in the restaurant all week and then took their food truck to markets on their days off. 
+The owners of Basque found it was hard to make a profit because the price of fish – essential for some of their dishes – was so high. And it was hard to charge customers a lot more for those dishes. So they had to stop focussing on fish dishes and include more vegetarian food. 
+The owners of Lou's kitchen were making salads to order from their van and some of their dishes were quite complicated. At one of their first events they ended up with people standing in a long queue for more than 15 minutes – and many of them lost patience. So make sure whatever you offer can be served quickly and efficiently. 
+The owners of Chip Chop had found a perfect venue near a beach where there weren't any other street food trucks. But what they hadn't realised was that they'd need a special licence – which individual businesses don't need at markets or festivals. It was a complicated process and in the end they gave up.`,
+ groups:[
+  {kind:'select',from:11,to:12,inst:'Choose TWO letters, <b>A-E</b>. Which TWO explanations for the popularity of street food are given?',
+   choices:['A','B','C','D','E'],
+   items:[{n:11,q:'First answer'},{n:12,q:'Second answer'}]},
+  {kind:'select',from:13,to:14,inst:'Choose TWO letters, <b>A-E</b>. Which TWO pieces of advice are given about buying equipment?',
+   choices:['A','B','C','D','E'],
+   items:[{n:13,q:'First answer'},{n:14,q:'Second answer'}]},
+  {kind:'mcq',from:15,to:16,inst:'Choose the correct letter, <b>A, B or C</b>.',items:[
+   {n:15,q:'What advice is given about creating a product for a street food business?',o:['Provide information about the ingredients.','It is important to have an original product.','The presentation is an important factor.']}
+  ]},
+  {kind:'select',from:17,to:20,inst:'What problem did the owners of each of the following street food businesses experience? Choose <b>FOUR</b> answers from the box.',
+   boxTitle:'Problems',box:[['A','Some ingredients were too expensive.'],['B','The meals took a long time to prepare.'],['C','They had no money for marketing.'],['D','It was difficult to get a permit to sell food.'],['E','A competitor was selling similar food in their area.'],['F','They worked very long hours.']],
+   choices:['A','B','C','D','E','F'],
+   items:[{n:17,q:'Thai Basil'},{n:18,q:'Basque'},{n:19,q:'Lou\'s kitchen'},{n:20,q:'Chip Chop'}]}
+ ]
+},
+{id:3,range:[21,30],theme:'Sustainable fashion project',
+ audio:'assets/audio/t2_s3.mp3',
+ transcript:`MADDY: Shall we go through our research for our sustainable fashion project? 
+RYAN: Good idea. I think I've done enough reading now. 
+MADDY: Me too. I've learnt such a lot about what sustainability actually means. 
+RYAN: Mmm, same for me with ethical fashion. I didn't really appreciate the difference between that and sustainable fashion before doing this research. 
+MADDY: I know – most people use these terms interchangeably – but in fact the difference is quite distinct when you think about it. Sustainable relates to the environment and ethical relates more to the way workers or animals are treated. 
+RYAN: I totally understand why people get confused, though. There are so many other terms used – like 'eco-friendly', which is actually quite meaningless. 
+MADDY: And the way companies use these terms when describing their products doesn't help. They're often deliberately vague, I think, and don't provide enough information about how their products are made. 
+RYAN: Yes. 
+MADDY: It was interesting to read about the debates surrounding wool production and how ethical and sustainable that is. It's generally considered to be sustainable because it's a natural product. 
+RYAN: And it also lasts a long time and can be recycled. All very positive. But I wasn't convinced by the argument that wool production is sustainable because it doesn't use many chemicals – what about all the fungicides and insecticides used in sheep farming? 
+MADDY: Good point. And I couldn't find any evidence for the claim about sheep farming being better for the environment than cattle farming. 
+RYAN: No – they're both really bad. I read different reports about how unethical it is to even shear sheep. Some people say it's cruel but as long as the sheep are kept in good condition I can't see anything wrong with it. 
+MADDY: Me neither. 
+RYAN: Shall we talk about some of the semi-synthetic new fabrics now? 
+MADDY: OK, let's do that. 
+RYAN: Let's start with Lyocell, I've been reading about that. 
+MADDY: Yeah, that's the one produced from the pulp of eucalyptus trees, isn't it? 
+RYAN: Yes, and what happens with that is really impressive. Over 99% of dissolving agents used in the manufacturing process are used again. 
+MADDY: Yeah. Now, there are a few semi-synthetic fabrics that I'd never heard of. Like Cupro, for example. 
+RYAN: Made from byproducts of the cotton industry to create a kind of vegan silk. But I'm not sure how sustainable this really is as there are so many reports of pollution caused by the manufacturing process. 
+MADDY: Mmm. It doesn't compare favourably with all the other sustainable fabrics we've looked at, no. 
+RYAN: Bamboo is one fabric we're all familiar with. But I didn't know that it was only organic bamboo that's truly sustainable. 
+MADDY: Me neither. Apparently, the manufacturing process for a significant proportion of bamboo is chemically quite intensive – which obviously can be quite damaging. 
+RYAN: EcoVero is an example of a semi-synthetic fabric which is becoming really popular. 
+MADDY: Probably because manufacturing causes 50 percent fewer emissions and takes up half as much energy as conventional fabrics. That saves production costs as well as being better for the environment. 
+RYAN: That's true. I think demand for cork will continue to grow. It works really well in vegan shoes and bags. 
+MADDY: Mmm and it's the only fabric that's fundamentally sustainable – the cork trees it comes from are renewable and the product itself is both recyclable and biodegradable – which is unique. 
+RYAN: And the harvesting process is actually good for the trees. There are no downsides to using this source at all. 
+MADDY: Hemp is another really good sustainable fabric from a natural source. 
+RYAN: Yes. Did you know that clothes made from hemp protect the wearer from the sun and it's also antibacterial? 
+MADDY: No, I didn't. But I did read that it's quite hard to grow, so perhaps that's why it's not as common as you'd think.`,
+ groups:[
+  {kind:'select',from:21,to:22,inst:'Choose TWO letters, <b>A-E</b>. Which TWO points do the speakers make about the terms \'ethical\' and \'sustainable\' fashion?',
+   choices:['A','B','C','D','E'],
+   items:[{n:21,q:'First answer'},{n:22,q:'Second answer'}]},
+  {kind:'select',from:23,to:24,inst:'Choose TWO letters, <b>A-E</b>. Which TWO claims about wool production do the speakers doubt?',
+   choices:['A','B','C','D','E'],
+   items:[{n:23,q:'First answer'},{n:24,q:'Second answer'}]},
+  {kind:'select',from:25,to:30,inst:'Choose <b>SIX</b> answers from the box and write the correct letter, <b>A-H</b>.',
+   boxTitle:'Fabric features',box:[['A','The production process is fuel efficient.'],['B','It is the least sustainable of alternative fabrics.'],['C','Production costs are high.'],['D','It provides additional health benefits.'],['E','It is not durable in the long-term.'],['F','It needs to be produced in a certain way to be sustainable.'],['G','Chemicals required for production can be reused.'],['H','This is from a wholly sustainable source.']],
+   choices:['A','B','C','D','E','F','G','H'],
+   items:[{n:25,q:'Lyocell'},{n:26,q:'Cupro'},{n:27,q:'Bamboo'},{n:28,q:'EcoVero'},{n:29,q:'Cork'},{n:30,q:'Hemp'}]}
+ ]
+},
+{id:4,range:[31,40],theme:'Invasive species',
+ audio:'assets/audio/t2_s4.mp3',
+ transcript:`Today I'm going to talk about invasive species. Let me start by saying what an invasive species is and what it's not. Invasive species are any animal or plant that is introduced into an environment by humans, and which is then harmful to that environment. It's important to be clear that not all introduced species are invasive. Many introduced – or non-native – species thrive in new areas without posing any threat. 
+In some cases, invasive species have changed the natural world beyond recognition, so let's look at the different ways they can be problematic. First of all, invasive species may eat native species, or sometimes they may bring a disease with them, which native species have never faced before and therefore have no defences against. Often the invasive species breed very quickly – which further adds to the problem of native species losing their sources of food. Species invasions are one of the biggest causes of damage in an ecosystem, actually putting its survival at risk. 
+So, how do invasive species spread? Without a doubt, the biggest cause is human activity. This could be intentional, or it could be accidental, such as when people who've been on holiday in another country come back with, say, the seeds of plants on their clothes or shoes. Plants and animals, especially insects, arrive in or on the cargo of ships, and then escape into their new 'home'. But sometimes humans deliberately move animals and plants around the world, for example to use them to control pests on farms, or to be pets. This can go very wrong if those animals and plants move into wild settings and start breeding or begin growing in ways that weren't predicted. 
+Let's now look at an example of an invasive species here in Australia: Rhinella marina is a species of toad that was deliberately introduced from Hawaii in 1935 as a form of biological control. It was hoped that the toads would eat the grey-backed beetles responsible for destroying crops of sugar on many of the plantations. At first, just a handful of toads were released by scientists into Queensland, but this number soon grew as other states followed suit. Within two years, 62,000 young toads had been released into the wild. The toads did nothing to protect the plantations, but they did reproduce rapidly and could soon be found all over the northern half of the country. The toads are poisonous at every stage of their life cycle, and anything that eats them will die. 
+My second example regarding invasive species is the United Kingdom. Actually, there are more than three-thousand invasive species there, including some that are extremely common. Some invasive plants, such as Japanese knotweed, have had a devastating impact on parts of the UK. Gardeners in the nineteenth century considered it a beautiful ornamental plant – which it is, when it's kept under control – but it soon spread into the countryside and remains a problem even to this day as it's so hard to eradicate. Another invasive plant is rhododendrons, which can be found in UK parks and woodlands. Their introduction dates back to 1763, but they're now seen as harmful because they block out so much light that native wild flowers can't grow beneath them. 
+And then there are grey squirrels, which are one invasive species almost everyone in the UK will have come across. They were brought to the UK from North America and introduced to private estates around the 1870s but are now found everywhere, from forests to city squares. Grey squirrels have outcompeted the smaller, native red squirrels. They both eat the same food, and the grey squirrels carry a type of virus that is deadly to the red squirrels. Red squirrel populations have collapsed, and there are only a handful of sites left in the UK where they're found. 
+An important question for ecologists worldwide is, what can we do to tackle the problem of invasive species? The first step in controlling invasive species is learning about the behaviour of new species coming into the country. Monitoring is an important part of this, so that we can know if the new species begins to have a negative impact in its new environment. One effective way to keep track of invasive species is to create a database for the whole country. That way, all relevant authorities and agencies can share important information and take whatever action's needed. But the public also have a vital role to play in this process. They should be encouraged to photograph harmful species – because this helps with identification – and then to report when and where these were observed.`,
+ groups:[{kind:'gaps',from:31,to:40,title:'Invasive species',
+  inst:'Complete the notes below. Write <b>ONE WORD ONLY</b> for each answer.',
+  lines:[
+   '# An invasive species can be a problem when it:',
+   '- eats native species.',
+   '- introduces a new [[31]].',
+   '- takes food from native species.',
+   '- threatens an entire [[32]].',
+   '# How invasive species spread',
+   '- accidentally e.g. via people returning from their [[33]] or on cargo ships',
+   '- intentionally e.g. for pest control, or as [[34]].',
+   '# Examples of invasive species',
+   '- Rhinella marina (toads)',
+   '  - were introduced to Australia from Hawaii in 1935 to eat a type of insect that was damaging the [[35]] plantations.',
+   '  - failed to solve the problem and became widespread in the north of Australia.',
+   '  - are poisonous for any species that eats them and reduce the food available for native frogs.',
+   '- Japanese knotweed plants were popular among 19th-century gardeners in the UK.',
+   '- Rhododendron plants prevent [[36]] from reaching native plants.',
+   '- Grey squirrels from N. America reduce sources of food for the UK\'s native red squirrels and spread a [[37]] that kills red squirrels.',
+   '# Tackling invasive species',
+   '- Monitoring helps us to understand the [[38]] of invasive species and the impact they have.',
+   '- Setting up a national [[39]] makes it easier to track them.',
+   '- Asking the public to [[40]] and report them helps with monitoring.'
+  ]}]
+}
+]};
+
+const READING={passages:[
+{id:1,range:[1,13],title:'The Story of the Bicycle',intro:'You should spend about 20 minutes on Questions 1–13, which are based on Reading Passage 1.',
+paras:[
+['A',`The bicycle looks so simple that it is hard to imagine a world without it, yet for most of history people travelled on foot or on horseback. The first machine that looked like a bicycle appeared in 1817, when a German inventor, Karl von Drais, built a wooden "running machine". It had two wheels in a line and a front wheel that could be steered, but it had no pedals: riders pushed themselves along with their feet. The machine was a short-lived fashion. The roads of the time were rough, and newspapers soon reported that some riders had injured themselves.`],
+['B',`Pedals appeared in the 1860s, when French mechanics fixed them directly to the front wheel. These machines were heavy, and their wooden wheels with iron rims made the ride so uncomfortable that they were nicknamed "boneshakers". In the 1870s, designers began to make the front wheel much larger, because a bigger wheel carried the rider further with every turn of the pedals. The result was the penny-farthing, named after two British coins of very different sizes. It was fast, but the rider sat high above the ground, and if the front wheel hit a stone, he could be thrown forward over the handlebars. Not surprisingly, penny-farthings were ridden mainly by young, athletic men.`],
+['C',`The breakthrough came in the 1880s with the "safety bicycle". Its two wheels were the same size, and the pedals turned the rear wheel through a chain, so the rider could sit low with both feet close to the ground. John Kemp Starley's Rover, which went on sale in 1885, is often described as the first really successful example. A few years later, a Scottish vet named John Boyd Dunlop invented the air-filled tyre while trying to make his young son's tricycle more comfortable. The new tyres absorbed bumps in the road and made riding much smoother. Together, these two changes turned the bicycle from a dangerous toy into practical transport for ordinary people.`],
+['D',`The 1890s are sometimes called the golden age of cycling. Millions of bicycles were sold in Europe and North America, cycling clubs were founded in every large town, and for the first time many working people could live further from their workplaces. The bicycle also changed life for women. Fashionable clothes of the period made movement difficult, so cycling encouraged women to wear more practical clothing. It also offered many women a new kind of independence, because they could travel on their own, without a chaperone. Some campaigners for women's rights argued that the bicycle had done more for women's freedom than almost any other invention.`],
+['E',`During the twentieth century, the car pushed the bicycle aside in most wealthy countries. Roads were redesigned for motor vehicles, and cycling came to be seen as something for children or for people who could not afford a car. In poorer countries, however, the bicycle remained an essential means of transport. A few European countries took a different path. In the 1970s, rising oil prices and public anger about road accidents persuaded the governments of the Netherlands and Denmark to build networks of separate cycle lanes. Today, the Dutch make roughly a quarter of all their journeys by bicycle.`],
+['F',`Now cities around the world are rediscovering the bicycle. The idea of sharing bicycles dates back to the 1960s, when Amsterdam activists painted bikes white and left them for anyone to use; many of them disappeared within days. Modern schemes work better, because every bicycle is fitted with GPS tracking and can be unlocked with a smartphone. Electric bicycles, which make hills and long distances less tiring, are also becoming popular. Some experts believe that the bicycle, combined with trains and buses, could help to solve the traffic problems of modern cities.`]
+],
+groups:[
+ {kind:'select',from:1,to:7,inst:'Do the following statements agree with the information in Reading Passage 1? Write <b>TRUE</b> if the statement agrees with the information, <b>FALSE</b> if the statement contradicts the information, or <b>NOT GIVEN</b> if there is no information on this.',
+  choices:['TRUE','FALSE','NOT GIVEN'],items:[
+  {n:1,q:'Karl von Drais\'s machine had pedals.'},
+  {n:2,q:'Newspapers reported that some riders of Drais\'s machine were hurt.'},
+  {n:3,q:'The boneshaker was the first bicycle to be exported outside Europe.'},
+  {n:4,q:'Riders of the penny-farthing risked falling forward over the handlebars.'},
+  {n:5,q:'The front wheel of the penny-farthing was made larger to reduce production costs.'},
+  {n:6,q:'Dunlop first designed his air-filled tyre for a bicycle.'},
+  {n:7,q:'Cycling clubs were more common in Europe than in North America in the 1890s.'}]},
+ {kind:'gaps',from:8,to:13,title:'',inst:'Complete the sentences below. Write <b>NO MORE THAN TWO WORDS</b> from the passage for each answer.',
+  lines:[
+   'In the safety bicycle, the pedals turned the rear wheel through a [[8]].',
+   'The new tyres made riding much [[9]] because they absorbed bumps.',
+   'In the 1890s, many working people could live further from their [[10]].',
+   'Cycling offered many women a new kind of [[11]] because they could travel without a chaperone.',
+   'After the 1970s, Denmark and the Netherlands built networks of separate [[12]].',
+   'Modern bike-sharing schemes use [[13]] to keep track of the bicycles.']}
+]},
+{id:2,range:[14,26],title:'The Science of Sleep',intro:'You should spend about 20 minutes on Questions 14–26, which are based on Reading Passage 2.',
+paras:[
+['A',`Most people think of sleep as a time when the body and brain simply switch off. In fact, the brain stays very busy during the night. Scientists divide sleep into several stages: light sleep, deep sleep and REM (rapid eye movement) sleep, which is when most vivid dreams take place. During a normal night, a person moves through these stages in a cycle that lasts about ninety minutes, and the cycle is repeated four or five times before morning.`],
+['B',`The amount of sleep we need depends on age. Most adults need between seven and nine hours a night, while teenagers need around eight to ten. Surveys suggest that a large number of people regularly sleep less than this. Some of them claim to feel perfectly well on five or six hours. However, tests of reaction time and memory show that these people often perform worse than they believe, partly because tiredness makes it harder to judge how tired we really are.`],
+['C',`Sleep is also important for learning. During deep sleep and REM sleep, the brain appears to replay the events of the day, strengthening important memories and letting unimportant details fade. In one well-known type of experiment, volunteers learned a new task and then either slept or stayed awake for the same period. Those who had slept did better when they were tested again. This suggests that students who stay awake all night before an exam may be damaging their chances rather than improving them.`],
+['D',`Regular lack of sleep also affects physical and mental health. People who sleep too little are more likely to gain weight, catch infections and suffer from low mood. Their bodies produce more of the hormones that increase hunger, which may explain why tired people so often want sugary food. Long-term lack of sleep has also been linked to heart problems, although scientists do not yet fully understand the connection.`],
+['E',`Modern life makes good sleep harder to achieve. The body's internal clock responds to light: when it gets dark, the brain produces a hormone called melatonin, which makes us feel sleepy. The screens of phones and tablets give out a lot of blue light, which can delay the release of melatonin and keep people awake. Some researchers, however, believe that what people do on their screens, such as playing exciting games or reading upsetting news, may be as important as the light itself.`],
+['F',`Teenagers face a particular problem, because their internal clocks naturally move later during adolescence. They feel alert in the evening and sleepy in the morning, which does not fit an early school day. For this reason, a number of schools in several countries have tried starting lessons later. In these trials, students generally slept longer, and some schools reported better moods and fewer absences, although the evidence for better exam results is mixed. Critics point out that later starts can make life difficult for working parents and can disturb after-school sport.`]
+],
+groups:[
+ {kind:'select',from:14,to:19,inst:'Reading Passage 2 has six paragraphs, <b>A–F</b>. Choose the correct heading for each paragraph from the list of headings below. Write the correct number, <b>i–viii</b>, next to Questions 14–19.',
+  boxTitle:'List of headings',box:[['i','The health risks of too little sleep'],['ii','How much sleep people really need'],['iii','Why bright screens may disturb sleep'],['iv','How sleep helps us to learn'],['v','The stages of a night\'s sleep'],['vi','Experiments with later school days'],['vii','How sleep has changed over the centuries'],['viii','Dreams and creativity']],
+  choices:['i','ii','iii','iv','v','vi','vii','viii'],items:[
+  {n:14,q:'Paragraph A'},{n:15,q:'Paragraph B'},{n:16,q:'Paragraph C'},{n:17,q:'Paragraph D'},{n:18,q:'Paragraph E'},{n:19,q:'Paragraph F'}]},
+ {kind:'mcq',from:20,to:23,inst:'Choose the correct letter, <b>A, B or C</b>.',items:[
+  {n:20,q:'According to paragraph A, during a normal night a person',o:['goes through each stage of sleep only once.','repeats the same stages of sleep several times.','spends most of the night in REM sleep.']},
+  {n:21,q:'What does the writer say about people who claim to feel well on five or six hours of sleep?',o:['They are usually suffering from an illness.','They usually catch up on sleep at weekends.','Their performance may be worse than they believe.']},
+  {n:22,q:'What do the experiments in paragraph C suggest?',o:['Sleeping after learning can improve later performance.','Staying awake helps people to remember unimportant details.','Dreaming is more important than deep sleep.']},
+  {n:23,q:'What does the writer say about lack of sleep and heart problems?',o:['It has been proved that lack of sleep causes them.','The connection is not yet fully understood.','They are only found in older adults.']}]},
+ {kind:'gaps',from:24,to:26,title:'',inst:'Answer the questions below. Write <b>NO MORE THAN TWO WORDS</b> from the passage for each answer.',
+  lines:[
+   'Which hormone makes people feel sleepy when it gets dark? [[24]]',
+   'What type of light from screens can delay the release of this hormone? [[25]]',
+   'What after-school activity can be disturbed by later school starts? [[26]]']}
+]},
+{id:3,range:[27,40],title:'Citizen Science: Research by the Public',intro:'You should spend about 20 minutes on Questions 27–40, which are based on Reading Passage 3.',
+paras:[
+['A',`Professional scientists have always relied on help from interested amateurs. The idea is much older than the internet. In 1900, the American ornithologist Frank Chapman suggested a Christmas bird count, in which people would count the birds they saw instead of taking part in the traditional Christmas hunt. More than a century later, the count still takes place every winter, and it has produced one of the longest wildlife records in the world.`],
+['B',`What has changed is the scale. The internet and the smartphone allow thousands of volunteers to take part at the same time, and the term "citizen science" is now widely used. In a project called Galaxy Zoo, launched in 2007, members of the public classify photographs of distant galaxies by their shape. Other projects invite people to record the birds, insects or plants they see, and to upload their records to online databases. Within a few years, some of these projects had collected more data than any team of professional researchers could have gathered alone.`],
+['C',`Scientists value this help for several reasons. The first is cost: paying researchers to classify millions of images or to travel to every corner of a country would be extremely expensive. The second is coverage. Volunteers live everywhere, so they can report, for example, when trees first flower in hundreds of different places. The third is that ordinary people sometimes notice things that experts do not. In 2007, a Dutch schoolteacher taking part in Galaxy Zoo spotted an unusual glowing cloud of gas near a galaxy, and astronomers later studied it closely.`],
+['D',`Some projects ask volunteers to solve problems rather than collect data. In Foldit, an online game, players try to find the best way to fold complicated protein molecules, and the highest-scoring solutions are sent to scientists. In 2011, a group of players produced a model of an enzyme from a virus related to HIV that researchers had been unable to work out for years. The scientists were so impressed that they listed the players as co-authors of their scientific paper.`],
+['E',`Not everyone is convinced, however. The main criticism concerns accuracy. Volunteers differ in skill, and some make mistakes. Project organisers try to deal with this by showing the same image to many volunteers and accepting an answer only when most of them agree, or by giving beginners training tasks first. When volunteers' results have been compared with those of experts, the agreement has often been good, although it depends on how difficult the task is. A second problem is bias. Volunteers tend to record birds near towns and roads rather than in remote areas, and they report rare species more often than common ones. Statistical methods can reduce this bias, but they cannot remove it entirely.`],
+['F',`A different issue concerns the volunteers themselves. In most projects, a small group of very active people provides the majority of the contributions, while most participants take part only a few times and then stop. Projects that give volunteers regular feedback, thank them and share the results with them keep people involved for much longer than those that simply collect data. Some researchers worry that volunteers can be treated as free labour, and argue that they should be given a real say in how projects are run.`],
+['G',`Citizen science will probably never replace professional scientists. Nevertheless, it is likely to become a normal part of science, particularly in fields that need enormous amounts of data, such as astronomy and ecology. Its greatest value, though, may not lie in the data at all. People who take part learn how scientists work, how evidence is collected and why mistakes matter, and this could improve the public's understanding of science more than any lecture or textbook.`]
+],
+groups:[
+ {kind:'select',from:27,to:31,inst:'Reading Passage 3 has seven paragraphs, <b>A–G</b>. Which paragraph contains the following information? Write the correct letter, <b>A–G</b>, next to Questions 27–31. You may use any letter more than once.',
+  choices:['A','B','C','D','E','F','G'],items:[
+  {n:27,q:'an example of a game being used to solve a scientific problem'},
+  {n:28,q:'an example of the public taking part in science more than a hundred years ago'},
+  {n:29,q:'a suggestion that volunteers stay involved for longer when they receive feedback'},
+  {n:30,q:'an example of a member of the public noticing something unusual in a photograph'},
+  {n:31,q:'a reason why volunteers\' records may give an unbalanced picture'}]},
+ {kind:'select',from:32,to:36,inst:'Do the following statements agree with the views of the writer in Reading Passage 3? Write <b>YES</b> if the statement agrees with the views of the writer, <b>NO</b> if the statement contradicts the views of the writer, or <b>NOT GIVEN</b> if it is impossible to say what the writer thinks about this.',
+  choices:['YES','NO','NOT GIVEN'],items:[
+  {n:32,q:'Citizen science became possible only after the invention of the internet.'},
+  {n:33,q:'It would cost too much to pay professionals to collect the same amount of data.'},
+  {n:34,q:'Volunteers\' data is always as accurate as the data collected by experts.'},
+  {n:35,q:'Statistical methods cannot completely remove bias from volunteers\' records.'},
+  {n:36,q:'Competition between volunteers is the best way to keep them interested.'}]},
+ {kind:'select',from:37,to:40,inst:'Complete the summary using the list of words, <b>A–H</b>, below. Write the correct letter next to Questions 37–40.',
+  boxTitle:'Words',box:[['A','understanding'],['B','competition'],['C','professional scientists'],['D','majority'],['E','equipment'],['F','feedback'],['G','funding'],['H','training']],
+  choices:['A','B','C','D','E','F','G','H'],
+  items:[
+  {n:37,q:'Volunteers stay involved for longer when organisers give them regular ____ and share the results with them.'},
+  {n:38,q:'A small group of very active volunteers usually provides the ____ of the contributions.'},
+  {n:39,q:'The writer does not expect citizen science to replace ____.'},
+  {n:40,q:'However, it may improve the public\'s ____ of how science works.'}]}
+]}
+]};
+
+const KEY={
+ l:{1:'Northern',2:'week',3:'250',4:'voucher',5:'window',6:'books',7:'blanket',8:'dolphins',9:'Drum',10:'Italian',
+  11:'C',12:'E',13:'B',14:'E',15:'B',16:'C',17:'F',18:'A',19:'B',20:'D',
+  21:'B',22:'D',23:'D',24:'E',25:'G',26:'B',27:'F',28:'A',29:'H',30:'D',
+  31:'disease',32:'ecosystem',33:'holiday|holidays',34:'pets',35:'sugar',36:'light',37:'virus',38:'behaviour|behavior',39:'database',40:'photograph|photographs'},
+ r:{1:'FALSE',2:'TRUE',3:'NOT GIVEN',4:'TRUE',5:'FALSE',6:'FALSE',7:'NOT GIVEN',8:'chain',9:'smoother|smooth',10:'workplaces|workplace|work',11:'independence|freedom',12:'cycle lanes|cycle lane|cycle paths|bike lanes|cycle tracks',13:'GPS|GPS tracking',
+  14:'v',15:'ii',16:'iv',17:'i',18:'iii',19:'vi',20:'B',21:'C',22:'A',23:'B',24:'melatonin',25:'blue light|blue',26:'sport|sports|after-school sport|after-school sports',
+  27:'D',28:'A',29:'F',30:'C',31:'E',32:'NO',33:'YES',34:'NO',35:'YES',36:'NOT GIVEN',37:'F',38:'D',39:'C',40:'A'}
+};
+
+const WRITING={
+ chart:{cats:['Car','Bus','Train','Bicycle','Walking'],y2000:[52,20,12,6,10],y2020:[38,18,20,14,10]},
+ t1ac:`The chart below shows the percentage of workers in the city of Riverton who used five different ways of travelling to work in 2000 and in 2020.`,
+ t1acTask:`Summarise the information by selecting and reporting the main features, and make comparisons where relevant.`,
+ t1gt:[`You bought a tablet computer from an online shop two weeks ago. It stopped working after a few days.`,`Write a letter to the shop manager. In your letter:`],
+ t1gtBullets:['describe the problem','explain what you have already done to try to solve it','say what you would like the shop to do'],
+ t2:`Some people believe that children should start learning a foreign language at primary school. Others think it is better to wait until they are older.`,
+ t2Task:`Discuss both these views and give your own opinion.`,
+ t2Extra:`Give reasons for your answer and include any relevant examples from your own knowledge or experience.`,
+ model1ac:[`The bar chart compares the percentage of Riverton workers who used five types of transport to get to work in 2000 and 2020.`,
+  `Overall, the car remained the most popular choice in both years, although its share fell considerably, while cycling and rail travel became much more common.`,
+  `In 2000, just over half of workers (52%) drove to work, compared with 20% who took the bus and 12% who went by train. Only 6% cycled, and 10% walked.`,
+  `By 2020, car use had dropped to 38%, a fall of 14 percentage points. Train travel showed the biggest increase, rising from 12% to 20%, and the proportion of cyclists more than doubled, from 6% to 14%. In contrast, bus use declined slightly to 18%, and the share of people who walked stayed the same at 10%.`,
+  `In summary, the figures suggest that people in Riverton moved away from cars towards trains and bicycles over the twenty years.`],
+ model1gt:[`Dear Sir or Madam,`,
+  `I am writing to complain about a tablet computer that I bought from your website on 3 November. Unfortunately, it stopped working only four days after it arrived.`,
+  `The screen suddenly went black while I was using it, and it has not switched on since. I have charged it overnight, tried a different charger and followed the reset instructions on your website, but nothing has changed. I also called your customer service line twice, but nobody answered.`,
+  `I would like you to replace the tablet with a new one as soon as possible. If that is not possible, I would like a full refund. I can return the tablet to you at any time, and I have kept the receipt and the box.`,
+  `I look forward to hearing from you soon.`,
+  `Yours faithfully,`,`Alex Brown`],
+ model2:[`People disagree about the best age to begin studying a foreign language. While some argue that primary school is ideal, others believe that children should wait until they are older. In my opinion, an early start has clear advantages, provided that the lessons are well designed.`,
+  `Those who favour starting later usually make two points. First, young children are still learning to read and write in their own language, so a second language could confuse them. Second, primary schools often have limited time and resources, and teachers may prefer to concentrate on subjects such as maths and reading. These concerns are understandable, particularly in schools that do not have qualified language teachers.`,
+  `However, I believe that the benefits of an early start are greater. Young children can usually copy new sounds easily, so they are more likely to develop a natural accent than teenagers, who often feel embarrassed when they speak. In addition, children who start early have many more years of study, which makes real fluency far more likely. In several European countries, for example, pupils begin learning English at a very young age, and many of them speak it confidently as teenagers.`,
+  `Of course, early lessons must be enjoyable and practical, with songs, games and simple conversations instead of grammar rules. If this approach is used, children are unlikely to feel pressure or become confused.`,
+  `In conclusion, although there are valid concerns about time and resources, I believe that primary school is the best time to start a foreign language, as long as the teaching suits young learners.`],
+ check1:[
+  ['Task achievement','Do you have an overview sentence? Did you select the main features and compare them with figures? Did you avoid giving opinions? Do you have at least 150 words?'],
+  ['Coherence and cohesion','Are there clear paragraphs (introduction, overview, details)? Did you use linking words such as while, whereas, in contrast and overall?'],
+  ['Lexical resource','Did you use different words for change (rise, fall, increase, decline, double)? Did you avoid repeating the same word again and again?'],
+  ['Grammar','Did you use the past tense consistently? Did you check plurals, articles and prepositions (from 12% to 20%)? Did you use some complex sentences?']],
+ check2:[
+  ['Task response','Does the introduction give your opinion? Did you discuss both views fairly? Did you give reasons and at least one example? Do you have at least 250 words?'],
+  ['Coherence and cohesion','Does each paragraph have one main idea? Did you use linking words (however, in addition, for example, in conclusion) without overusing them?'],
+  ['Lexical resource','Did you use precise vocabulary instead of simple words like "good" and "bad"? Did you check your spelling?'],
+  ['Grammar','Do you have a mix of simple and complex sentences (although, which, if)? Did you check subject-verb agreement and tenses?']]
+};
+
+const SPEAKING={
+ intro:['Good morning. Could you tell me your full name, please?','What should I call you?'],
+ part1:[
+  {topic:'Work or studies',qs:['Do you work, or are you a student?','What do you like most about your work or studies?','Is there anything you find difficult about it?','What would you like to do in the future?']},
+  {topic:'Your hometown',qs:['Where is your hometown?','What do you like most about living there?','Has it changed much in the last few years?','Would you recommend it to visitors? Why, or why not?']},
+  {topic:'Free time',qs:['What do you usually do in your free time?','Do you prefer spending time alone or with other people?','Is there a new hobby you would like to try?','How much free time do you have during the week?']}
+ ],
+ cue:{title:'Describe a place you visited that you would recommend to other people.',say:['where it is','when you went there','what you did there','and explain why you would recommend it.']},
+ roundoff:'Would you like to go there again?',
+ part3:['Why do people like to visit different places?','How has tourism changed in your country in recent years?','Do you think tourism is good or bad for local communities? Why?','Some people prefer to travel alone, and others prefer to travel in a group. What are the advantages of each?','Should governments limit the number of tourists at famous places?','How do you think travel will change in the future?'],
+ criteria:[
+  ['Fluency and coherence','Keep talking without long pauses. Link your ideas with words like because, so, however and for example. Do not worry about small hesitations.'],
+  ['Lexical resource','Talk about familiar topics with some variety. If you forget a word, explain it in other words ("the thing you use to...").'],
+  ['Grammar','Mix short and longer sentences. Use past, present and future forms where they fit. Some mistakes are fine if the meaning is clear.'],
+  ['Pronunciation','Be easy to understand. Stress the important words and let your voice go up and down.']]
+};
+
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=s=>{s=Math.max(0,s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const words=s=>(String(s).trim().match(/\S+/g)||[]).length;
+
+const STORE='ielts-style-b2-v2'; 
+let ST={f:{},res:{}};
+try{const raw=localStorage.getItem(STORE);if(raw){const o=JSON.parse(raw);ST={f:o.f||{},res:o.res||{}}}}catch(e){}
+function save(){try{localStorage.setItem(STORE,JSON.stringify(ST))}catch(e){}}
+function restore(){
+  for(const k in ST.f){
+    const v=ST.f[k];const el=document.getElementById(k);
+    if(el&&'value' in el){el.value=v}
+    else{const r=document.querySelector('input[type=radio][name="'+k+'"][value="'+v+'"]');if(r)r.checked=true}
+  }
+  $$('textarea.essay').forEach(wc);
+}
+
+function show(id){
+  $$('.panel').forEach(p=>{p.hidden=p.id!=='p-'+id});
+  $$('.tab').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===id)));
+  if(id==='results')renderResults();
+  window.scrollTo(0,0);
+}
+function subShow(g,id){
+  $$('.subtabs[data-g="'+g+'"] button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.id===String(id))));
+  $$('.subpanel[data-g="'+g+'"]').forEach(p=>{p.hidden=p.dataset.id!==String(id)});
+}
+function initSub(){
+  $$('.subtabs').forEach(bar=>{
+    const g=bar.dataset.g;
+    $$('button',bar).forEach(b=>b.addEventListener('click',()=>subShow(g,b.dataset.id)));
+    subShow(g,$('button',bar).dataset.id);
+  });
+}
+
+function gapLine(t,line){
+  return line.replace(/\[\[(\d+)\]\]/g,(m,n)=>'<span class="qa" data-q="'+t+'-'+n+'"><span class="qn">'+n+'</span><input class="gap" type="text" id="'+t+'-'+n+'" data-s="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Answer '+n+'"></span>');
+}
+function renderGroup(t,g){
+  let h='<section class="qgroup"><h4>Question'+(g.to>g.from?'s ':' ')+g.from+(g.to>g.from?'–'+g.to:'')+'</h4><p class="inst">'+g.inst+'</p>';
+  if(g.box){h+='<div class="optbox">'+(g.boxTitle?'<b>'+g.boxTitle+'</b>':'')+'<ul>'+g.box.map(b=>'<li><b>'+b[0]+'</b>&nbsp; '+b[1]+'</li>').join('')+'</ul></div>'}
+  if(g.kind==='gaps'){
+    if(g.title)h+='<h5>'+g.title+'</h5>';
+    h+='<div class="gaps">'+g.lines.map(l=>l.startsWith('# ')?'<h6>'+l.slice(2)+'</h6>':'<p>'+gapLine(t,l)+'</p>').join('')+'</div>';
+  }else if(g.kind==='mcq'){
+    h+=g.items.map(it=>'<div class="qitem" data-q="'+t+'-'+it.n+'"><p><span class="qn">'+it.n+'</span>'+it.q+'</p>'+
+      it.o.map((o,i)=>{const L='ABCD'[i];return '<label class="opt"><input type="radio" data-s="1" name="'+t+'-'+it.n+'" id="'+t+'-'+it.n+'-'+L+'" value="'+L+'"><span><b>'+L+'</b>&nbsp; '+o+'</span></label>'}).join('')+'</div>').join('');
+  }else if(g.kind==='select'){
+    h+=g.items.map(it=>'<div class="qitem row" data-q="'+t+'-'+it.n+'"><span class="qn">'+it.n+'</span><label for="'+t+'-'+it.n+'">'+it.q+'</label><select id="'+t+'-'+it.n+'" data-s="1"><option value="">Choose</option>'+g.choices.map(c=>'<option>'+c+'</option>').join('')+'</select></div>').join('');
+  }
+  return h+'</section>';
+}
+const CHOICE={l:{},r:{}};
+function indexChoices(){
+  LISTENING.sections.forEach(s=>s.groups.forEach(g=>{if(g.kind!=='gaps')for(let n=g.from;n<=g.to;n++)CHOICE.l[n]=1}));
+  READING.passages.forEach(p=>p.groups.forEach(g=>{if(g.kind!=='gaps')for(let n=g.from;n<=g.to;n++)CHOICE.r[n]=1}));
+}
+function footer(t){
+  return '<div class="panelfoot"><button class="btn" data-check="'+t+'">Check answers</button><button class="btn ghost" data-reset="'+t+'">Reset answers</button><div class="score" id="score-'+t+'" aria-live="polite"></div></div>';
+}
+
+function norm(s){
+  return String(s).toLowerCase().replace(/[£$]/g,'').replace(/:/g,'.').replace(/(\d)\s*(p\.?m\.?|a\.?m\.?)$/,'$1').replace(/[’']/g,'').replace(/^(the|a|an)\s+/,'').replace(/\s+/g,' ').trim().replace(/\.$/,'');
+}
+function getVal(t,n){
+  const el=document.getElementById(t+'-'+n);
+  if(el)return el.value;
+  const r=document.querySelector('input[name="'+t+'-'+n+'"]:checked');
+  return r?r.value:'';
+}
+function isRight(t,n,val){
+  const k=KEY[t][n];if(!val)return false;
+  if(CHOICE[t][n])return String(val).toUpperCase()===String(k).toUpperCase();
+  const u=norm(val);
+  return k.split('|').some(a=>{const z=norm(a);return z===u||z.replace(/\s/g,'')===u.replace(/\s/g,'')});
+}
+const BL=[[39,9],[37,8.5],[35,8],[32,7.5],[30,7],[26,6.5],[23,6],[18,5.5],[16,5],[13,4.5],[10,4],[8,3.5],[6,3],[4,2.5]];
+const BR=[[39,9],[37,8.5],[35,8],[33,7.5],[30,7],[27,6.5],[23,6],[19,5.5],[15,5],[13,4.5],[10,4],[8,3.5],[6,3],[4,2.5]];
+function band(tbl,s){for(const[m,b]of tbl)if(s>=m)return b;return 2}
+function cefr(b){return b>=8.5?'C2':b>=7?'C1':b>=5.5?'B2':b>=4?'B1':'A2 or below'}
+const bandTxt=b=>Number.isInteger(b)?b.toFixed(1):String(b);
+function unlockTranscripts(){$$('.transcript').forEach(x=>{const b=$('.showT',x);if(b)b.remove();const n=$('.tnote',x);if(n)n.remove();$('.tbody',x).hidden=false})}
+function checkTest(t){
+  let score=0;const part={};
+  const parts=t==='l'?LISTENING.sections.map(s=>({n:'Section '+s.id,r:s.range})):READING.passages.map(p=>({n:'Passage '+p.id,r:p.range}));
+  for(let n=1;n<=40;n++){
+    const wrap=document.querySelector('[data-q="'+t+'-'+n+'"]');if(!wrap)continue;
+    const ok=isRight(t,n,getVal(t,n));
+    wrap.classList.remove('ok','bad');$$('.reveal,.tick',wrap).forEach(x=>x.remove());
+    wrap.classList.add(ok?'ok':'bad');
+    const tag=document.createElement('span');
+    if(ok){tag.className='tick';tag.textContent='Correct'}else{tag.className='reveal';tag.textContent='Answer: '+KEY[t][n].split('|')[0]}
+    wrap.appendChild(tag);
+    if(ok){score++;parts.forEach((p,i)=>{if(n>=p.r[0]&&n<=p.r[1])part[i]=(part[i]||0)+1})}
+  }
+  const panel=$('#p-'+(t==='l'?'listening':'reading'));
+  $$('[data-s]',panel).forEach(el=>{el.disabled=true});
+  ST.res[t]=score;save();
+  const b=band(t==='l'?BL:BR,score);
+  $('#score-'+t).innerHTML='Score: '+score+' / 40 &middot; about band '+bandTxt(b)+' ('+cefr(b)+')<br><span class="note">'+parts.map((p,i)=>p.n+': '+(part[i]||0)+'/'+(p.r[1]-p.r[0]+1)).join(' &middot; ')+'</span>';
+  if(t==='l')unlockTranscripts();
+  renderResults();
+}
+function resetTest(t){
+  const panel=$('#p-'+(t==='l'?'listening':'reading'));
+  $$('[data-s]',panel).forEach(el=>{
+    el.disabled=false;
+    if(el.type==='radio'){el.checked=false;delete ST.f[el.name]}else{el.value='';delete ST.f[el.id]}
+  });
+  $$('.ok,.bad',panel).forEach(x=>x.classList.remove('ok','bad'));
+  $$('.reveal,.tick',panel).forEach(x=>x.remove());
+  $('#score-'+t).textContent='';
+  ST.res[t]=null;save();renderResults();
+}
+
+function timerHTML(id,secs,label){
+  return '<div class="timer" data-id="'+id+'" data-secs="'+secs+'"><b>'+label+'</b><span class="t">'+fmt(secs)+'</span><button class="btn ghost tstart">Start timer</button><button class="btn ghost treset">Reset</button><span class="tmsg" aria-live="polite"></span></div>';
+}
+function initTimers(){
+  $$('.timer').forEach(el=>{
+    const total=+el.dataset.secs;let left=total,h=null;
+    const t=$('.t',el),b=$('.tstart',el),r=$('.treset',el),m=$('.tmsg',el);
+    const draw=()=>{t.textContent=fmt(left);el.classList.toggle('low',left>0&&left<=300)};
+    const stop=()=>{clearInterval(h);h=null;b.textContent=left===total?'Start timer':'Resume'};
+    b.onclick=()=>{
+      if(h){stop();return}
+      if(left<=0)return;
+      b.textContent='Pause';m.textContent='';
+      h=setInterval(()=>{left--;draw();if(left<=0){stop();b.textContent='Start timer';m.textContent='Time is up'}},1000);
+    };
+    r.onclick=()=>{stop();left=total;m.textContent='';draw();b.textContent='Start timer'};
+    draw();
+  });
+}
+
+const P={token:0,paused:false,playing:false,voices:[],sel:'auto',rate:0.95};
+const KEEP=[];
+const HAS_TTS=('speechSynthesis' in window)&&typeof SpeechSynthesisUtterance!=='undefined';
+const FEM=/(female|samantha|susan|kate|serena|karen|moira|tessa|fiona|victoria|zira|hazel|libby|sonia|jenny|aria|emma|amy|joanna|salli|kimberly|ivy|nicole|catherine|allison|ava|olivia|natasha|mia|ruth|stephanie|martha|heera|linda|clara)/i;
+const MAL=/(\bmale\b|daniel|alex|fred|george|ryan|thomas|oliver|david|mark|guy|brian|arthur|matthew|justin|joey|rishi|aaron|james|william|christopher|eric|liam|ravi|sean|rocko|reed)/i;
+function loadVoices(){
+  if(!HAS_TTS)return;
+  P.voices=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));
+}
+function pool(g){
+  const gb=P.voices.filter(v=>/en[-_]GB/i.test(v.lang));
+  const all=gb.concat(P.voices.filter(v=>!gb.includes(v)));
+  return all.filter(v=>g==='f'?FEM.test(v.name):(!FEM.test(v.name)&&MAL.test(v.name)));
+}
+function voiceFor(sp){
+  if(P.sel!=='auto'){const v=P.voices.find(x=>x.name===P.sel);if(v)return v}
+  const p=pool(sp.g);
+  return p.length?p[(sp.slot||0)%p.length]:(P.voices[0]||null);
+}
+function pitchFor(sp){
+  if(P.sel==='auto'&&pool(sp.g).length)return 1;
+  const m=sp.g==='m';
+  return (m?0.8:1.1)+((sp.slot||0)%3)*(m?0.07:-0.06);
+}
+function say(text,sp){
+  return new Promise(res=>{
+    if(!HAS_TTS){res();return}
+    const u=new SpeechSynthesisUtterance(text);
+    const v=voiceFor(sp);
+    if(v){u.voice=v;u.lang=v.lang}else{u.lang='en-GB'}
+    u.pitch=pitchFor(sp);
+    u.rate=Math.max(0.5,Math.min(1.6,P.rate*(sp.rate||1)));
+    KEEP.push(u);
+    let done=false,tm=null;
+    const fin=()=>{if(done)return;done=true;clearTimeout(tm);const i=KEEP.indexOf(u);if(i>=0)KEEP.splice(i,1);res()};
+    u.onend=fin;u.onerror=fin;
+    tm=setTimeout(fin,(text.split(/\s+/).length/(2*u.rate))*1000+6000);
+    try{speechSynthesis.speak(u)}catch(e){fin()}
+  });
+}
+function stopPlayer(){
+  P.token++;P.paused=false;P.playing=false;
+  if(HAS_TTS)try{speechSynthesis.cancel()}catch(e){}
+}
+async function speakOnce(text,who){
+  stopPlayer();loadVoices();await sleep(120);
+  await say(text,who||{g:'f',slot:0});
+}
+const EXAMINER={name:'Examiner',g:'f',slot:0};
+
+function transcriptBlock(s){
+  const body=s.transcript.replace(/\n/g, '<br>');
+  return '<div class="transcript"><button class="btn ghost showT">Show transcript</button> <span class="note tnote">The transcripts open after you check your answers. Use this button only if you cannot play the audio.</span><div class="tbody" hidden>'+body+'</div></div>';
+}
+function buildListening(){
+  const secs=LISTENING.sections;
+  let h='<div class="subtabs" data-g="lis">'+secs.map(s=>'<button class="subtab" data-id="'+s.id+'">Section '+s.id+' <small>Q'+s.range[0]+'–'+s.range[1]+'</small></button>').join('')+'</div>';
+  secs.forEach(s=>{
+    h+='<div class="subpanel card" data-g="lis" data-id="'+s.id+'"><h3>Section '+s.id+'</h3><p class="muted">'+s.theme+'</p>'+
+       '<audio controls src="'+s.audio+'"></audio>'+
+       s.groups.map(g=>renderGroup('l',g)).join('')+transcriptBlock(s)+'</div>';
+  });
+  $('#p-listening').innerHTML=h+footer('l');
+}
+
+function buildReading(){
+  let h='<div class="card row" style="justify-content:space-between;padding:10px 16px">'+timerHTML('rd',3600,'Reading')+
+   '<div class="subtabs" data-g="rea" style="margin:0">'+READING.passages.map(p=>'<button class="subtab" data-id="'+p.id+'">Passage '+p.id+' <small>Q'+p.range[0]+'–'+p.range[1]+'</small></button>').join('')+'</div></div>';
+  READING.passages.forEach(p=>{
+    h+='<div class="subpanel" data-g="rea" data-id="'+p.id+'"><div class="split"><div class="pane card passage"><h3>'+p.title+'</h3><p class="muted">'+p.intro+'</p>'+
+      p.paras.map(x=>'<p><span class="pl">'+x[0]+'</span>'+x[1]+'</p>').join('')+'</div><div class="pane card">'+p.groups.map(g=>renderGroup('r',g)).join('')+'</div></div></div>';
+  });
+  $('#p-reading').innerHTML=h+footer('r');
+}
+
+function chartSVG(){
+  const C=WRITING.chart,W=640,H=340,L=48,R=16,T=20,B=70,pw=W-L-R,ph=H-T-B,max=60;
+  let s='<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Bar chart. Percentage of Riverton workers using five ways of travelling to work in 2000 and in 2020.">';
+  for(let v=0;v<=max;v+=10){const y=T+ph-ph*v/max;s+='<line class="axis" x1="'+L+'" x2="'+(W-R)+'" y1="'+y+'" y2="'+y+'"/><text x="'+(L-8)+'" y="'+(y+4)+'" text-anchor="end">'+v+'</text>'}
+  s+='<text x="12" y="'+(T+ph/2)+'" text-anchor="middle" transform="rotate(-90 12 '+(T+ph/2)+')">% of workers</text>';
+  const gw=pw/C.cats.length,bw=gw*0.3;
+  C.cats.forEach((c,i)=>{
+    const cx=L+gw*i+gw/2;
+    [C.y2000[i],C.y2020[i]].forEach((v,k)=>{
+      const x=cx+(k?2:-bw-2),h=ph*v/max,y=T+ph-h;
+      s+='<rect class="bar'+k+'" x="'+x+'" y="'+y+'" width="'+bw+'" height="'+h+'" rx="2"/><text x="'+(x+bw/2)+'" y="'+(y-5)+'" text-anchor="middle">'+v+'%</text>';
     });
-  })();
+    s+='<text x="'+cx+'" y="'+(T+ph+20)+'" text-anchor="middle">'+c+'</text>';
+  });
+  const ly=H-16;
+  s+='<rect class="bar0" x="'+(W/2-90)+'" y="'+(ly-10)+'" width="14" height="14" rx="2"/><text x="'+(W/2-70)+'" y="'+(ly+2)+'">2000</text><rect class="bar1" x="'+(W/2+10)+'" y="'+(ly-10)+'" width="14" height="14" rx="2"/><text x="'+(W/2+30)+'" y="'+(ly+2)+'">2020</text></svg>';
+  return s;
+}
+const critTable=rows=>'<div class="tbl-wrap"><table class="tbl"><tbody>'+rows.map(r=>'<tr><td><b>'+r[0]+'</b></td><td>'+r[1]+'</td></tr>').join('')+'</tbody></table></div>';
+function buildWriting(){
+  const W=WRITING;
+  let h='<div class="card">'+timerHTML('wr',3600,'Writing')+'<p class="note" style="margin:8px 0 0">You have 60 minutes. Spend about 20 minutes on Task 1 and 40 minutes on Task 2. Task 2 counts for more of your mark.</p></div>';
+  h+='<div class="subtabs" data-g="wri"><button class="subtab" data-id="1">Task 1</button><button class="subtab" data-id="2">Task 2</button></div>';
+  h+='<div class="subpanel card" data-g="wri" data-id="1"><h3>Writing Task 1</h3>'+
+   '<div class="row" role="radiogroup" aria-label="Task 1 type"><label class="inl"><input type="radio" name="t1mode" value="ac" data-s="1" checked> Academic: describe a chart</label><label class="inl"><input type="radio" name="t1mode" value="gt" data-s="1"> General Training: write a letter</label></div>'+
+   '<p class="note">You should spend about 20 minutes on this task.</p>'+
+   '<div id="t1ac" class="prompt"><p>'+W.t1ac+'</p>'+chartSVG()+'<p>'+W.t1acTask+'</p><p><b>Write at least 150 words.</b></p></div>'+
+   '<div id="t1gt" class="prompt" hidden><p>'+W.t1gt[0]+'</p><p>'+W.t1gt[1]+'</p><ul>'+W.t1gtBullets.map(b=>'<li>'+b+'</li>').join('')+'</ul><p><b>Write at least 150 words.</b> You do not need to write any addresses. Begin your letter with <i>Dear Sir or Madam,</i></p></div>'+
+   '<textarea id="w1" class="essay" data-s="1" placeholder="Type your answer here"></textarea>'+
+   '<p><span class="wc" data-for="w1">0 words</span> <span class="note">· minimum 150</span></p>'+
+   '<details><summary>Show a model answer</summary><div class="dbody model" id="m1ac">'+W.model1ac.map(p=>'<p>'+p+'</p>').join('')+'</div><div class="dbody model" id="m1gt" hidden>'+W.model1gt.map(p=>'<p>'+p+'</p>').join('')+'</div><p class="note">Write your own answer first. A model is one good way to answer, not the only way.</p></details>'+
+   '<details><summary>Check your answer with these questions</summary><div class="dbody">'+critTable(W.check1)+'</div></details></div>';
+  h+='<div class="subpanel card" data-g="wri" data-id="2"><h3>Writing Task 2</h3><p class="note">You should spend about 40 minutes on this task.</p>'+
+   '<div class="prompt"><p>'+W.t2+'</p><p>'+W.t2Task+'</p><p>'+W.t2Extra+'</p><p><b>Write at least 250 words.</b></p></div>'+
+   '<textarea id="w2" class="essay" data-s="1" style="min-height:360px" placeholder="Type your essay here"></textarea>'+
+   '<p><span class="wc" data-for="w2">0 words</span> <span class="note">· minimum 250</span></p>'+
+   '<details><summary>Show a model answer</summary><div class="dbody model">'+W.model2.map(p=>'<p>'+p+'</p>').join('')+'</div></details>'+
+   '<details><summary>Check your answer with these questions</summary><div class="dbody">'+critTable(W.check2)+'</div></details></div>';
+  h+='<div class="card"><h4>Get feedback on your writing</h4><p>Copy both answers and paste them into the chat. Ask for band scores and corrections.</p><div class="row"><button class="btn" id="copyW">Copy both answers</button><span id="copyMsg" class="note" aria-live="polite"></span></div><textarea id="copyBox" readonly hidden style="margin-top:10px;min-height:140px"></textarea></div>';
+  $('#p-writing').innerHTML=h;
+}
+function wc(el){
+  const out=$('.wc[data-for="'+el.id+'"]');if(!out)return;
+  const n=words(el.value),min=+(el.id==='w1'?150:250);
+  out.textContent=n+' words';out.classList.toggle('short',n<min);out.classList.toggle('good',n>=min);
+}
+function setT1mode(){
+  const m=(document.querySelector('input[name="t1mode"]:checked')||{}).value||'ac';
+  $('#t1ac').hidden=m!=='ac';$('#t1gt').hidden=m!=='gt';
+  $('#m1ac').hidden=m!=='ac';$('#m1gt').hidden=m!=='gt';
+}
+async function copyWriting(){
+  const m=(document.querySelector('input[name="t1mode"]:checked')||{}).value;
+  const txt='Writing Task 1 ('+(m==='gt'?'General Training letter':'Academic chart')+'):\n'+$('#w1').value.trim()+'\n\nWriting Task 2:\n'+$('#w2').value.trim();
+  const msg=$('#copyMsg'),box=$('#copyBox');
+  try{await navigator.clipboard.writeText(txt);msg.textContent='Copied. Paste it into the chat.';box.hidden=true}
+  catch(e){box.hidden=false;box.value=txt;box.focus();box.select();msg.textContent='Press Ctrl+C (or Cmd+C) to copy the selected text.'}
+}
+
+const askBtn=(t,label)=>'<button class="btn ghost" data-say="'+esc(t)+'">'+(label||'Hear question')+'</button>';
+function qList(qs){return '<ul class="qlist">'+qs.map(q=>'<li><span>'+q+'</span>'+askBtn(q)+'</li>').join('')+'</ul>'}
+function buildSpeaking(){
+  const S=SPEAKING;
+  let h='<div class="card"><p>Answer out loud. Press <b>Hear question</b> and the examiner voice reads the question. Record yourself on your phone if you can, then listen back. You can also type what you said and send it to me for feedback. The real Speaking test takes 11 to 14 minutes.</p></div>';
+  h+='<div class="subtabs" data-g="spk"><button class="subtab" data-id="1">Part 1</button><button class="subtab" data-id="2">Part 2</button><button class="subtab" data-id="3">Part 3</button><button class="subtab" data-id="4">How you are marked</button></div>';
+  h+='<div class="subpanel card" data-g="spk" data-id="1"><h3>Part 1: Introduction and interview</h3><p class="muted">4 to 5 minutes. Give natural answers of two to four sentences. Say a reason or a small example.</p><h4>Introduction</h4>'+qList(S.intro)+
+    S.part1.map(x=>'<h4 style="margin-top:18px">'+x.topic+'</h4>'+qList(x.qs)).join('')+'</div>';
+  h+='<div class="subpanel card" data-g="spk" data-id="2"><h3>Part 2: Individual long turn</h3><p class="muted">You get 1 minute to prepare and make notes, then speak for 1 to 2 minutes without stopping.</p>'+
+    '<div class="cue"><p><b>'+S.cue.title+'</b></p><p>You should say:</p><ul>'+S.cue.say.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>'+
+    '<h4 style="margin-top:16px">Your notes</h4><textarea id="p2notes" data-s="1" style="min-height:110px" placeholder="Write key words only, not full sentences."></textarea>'+
+    '<div class="row" style="margin-top:12px"><button class="btn" id="p2start">Start Part 2</button><button class="btn ghost" id="p2stop">Stop</button><span id="p2label" class="note">Ready</span></div><p class="bigclock" id="p2disp" aria-live="off">1:00</p>'+
+    '<p class="note">After you finish, the examiner asks one short question: '+askBtn(S.roundoff,'Hear it')+'</p></div>';
+  h+='<div class="subpanel card" data-g="spk" data-id="3"><h3>Part 3: Two-way discussion</h3><p class="muted">4 to 5 minutes. The questions are more abstract. Give your opinion, explain why, and add an example. Aim for four or five sentences.</p>'+qList(S.part3)+'</div>';
+  h+='<div class="subpanel card" data-g="spk" data-id="4"><h3>How Speaking is marked</h3><p>An examiner gives a score for each of these four areas and averages them.</p>'+critTable(S.criteria)+'<p class="note">Tip: Do not memorise long answers. Examiners notice, and it does not help your score.</p></div>';
+  $('#p-speaking').innerHTML=h;
+}
+const p2={h:null,phase:0,left:60};
+function p2draw(){
+  const d=$('#p2disp'),l=$('#p2label');if(!d)return;
+  if(p2.phase===0){l.textContent='Ready';d.textContent='1:00'}
+  else if(p2.phase===1){l.textContent='Preparation time. Make notes.';d.textContent=fmt(p2.left)}
+  else if(p2.phase===2){l.textContent='Speak now. Talk for 1 to 2 minutes.';d.textContent=fmt(p2.left)}
+  else{l.textContent='Time is up. Stop speaking.';d.textContent='0:00'}
+}
+function p2stop(){clearInterval(p2.h);p2.h=null;p2.phase=0;p2.left=60;p2draw()}
+async function p2start(){
+  p2stop();
+  $('#p2label').textContent='The examiner is speaking...';
+  await speakOnce('Now, I am going to give you a topic, and I would like you to talk about it for one to two minutes. Before you talk, you will have one minute to think about what you are going to say. You can make some notes if you wish. Your time starts now.');
+  p2.phase=1;p2.left=60;p2draw();
+  p2.h=setInterval(()=>{
+    p2.left--;
+    if(p2.left<=0){
+      if(p2.phase===1){p2.phase=2;p2.left=120;speakOnce('Your preparation time is over. Please start speaking now.')}
+      else{clearInterval(p2.h);p2.h=null;p2.phase=3;speakOnce('Thank you. '+SPEAKING.roundoff)}
+    }
+    p2draw();
+  },1000);
+}
+
+function bandOpts(){return '<option value="">Choose</option>'+[4,4.5,5,5.5,6,6.5,7,7.5,8,8.5,9].map(b=>'<option value="'+b+'">'+bandTxt(b)+'</option>').join('')}
+function buildResults(){
+  $('#p-results').innerHTML='<div class="card"><h2>Your results</h2><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Paper</th><th class="num">Score</th><th class="num">Band</th><th>Level</th></tr></thead><tbody>'+
+   '<tr><td><b>Listening</b></td><td class="num" id="rs-l">Not checked</td><td class="num" id="bd-l">–</td><td id="cf-l"></td></tr>'+
+   '<tr><td><b>Reading</b></td><td class="num" id="rs-r">Not checked</td><td class="num" id="bd-r">–</td><td id="cf-r"></td></tr>'+
+   '<tr><td><b>Writing</b><br><span class="note">your own estimate</span></td><td class="num">–</td><td class="num"><select id="self-w" data-s="1" aria-label="Writing band estimate">'+bandOpts()+'</select></td><td id="cf-w"></td></tr>'+
+   '<tr><td><b>Speaking</b><br><span class="note">your own estimate</span></td><td class="num">–</td><td class="num"><select id="self-s" data-s="1" aria-label="Speaking band estimate">'+bandOpts()+'</select></td><td id="cf-s"></td></tr>'+
+   '</tbody></table></div><p style="margin-top:14px">Overall band</p><p class="big" id="overall">–</p><p class="note" id="overallNote">Check Listening and Reading, then choose your own estimate for Writing and Speaking.</p></div>'+
+   '<div class="grid2"><div class="card"><h3>Writing and Speaking</h3><p>These two papers need a person to judge them. Be honest with your estimate, and compare your texts with the model answers and the checklists. For real feedback, paste your Writing answers (use the Copy button on the Writing tab) or a typed version of your Speaking answers into the chat.</p></div>'+
+   '<div class="card"><h3>Start again</h3><p>This erases every answer saved in this browser, so you can take the test again from the beginning.</p><button class="btn danger" id="resetAll">Erase all answers</button></div></div>'+
+   '<p class="note">Band scores are approximate. Listening and Reading use the published Academic conversion tables, but this test is unofficial and has not been calibrated against real test papers.</p>';
+}
+function renderResults(){
+  if(!$('#rs-l'))return;
+  const L=ST.res.l,R=ST.res.r;
+  const set=(k,sc,tbl)=>{
+    if(sc==null){$('#rs-'+k).textContent='Not checked';$('#bd-'+k).textContent='–';$('#cf-'+k).textContent='';return null}
+    const b=band(tbl,sc);$('#rs-'+k).textContent=sc+' / 40';$('#bd-'+k).textContent=bandTxt(b);$('#cf-'+k).textContent=cefr(b);return b;
+  };
+  const bl=set('l',L,BL),br=set('r',R,BR);
+  const sw=parseFloat(($('#self-w')||{}).value),ss=parseFloat(($('#self-s')||{}).value);
+  $('#cf-w').textContent=isNaN(sw)?'':cefr(sw);$('#cf-s').textContent=isNaN(ss)?'':cefr(ss);
+  const all=[bl,br,sw,ss];
+  if(all.every(x=>x!=null&&!isNaN(x))){
+    const o=Math.round(all.reduce((a,b)=>a+b,0)/4*2)/2;
+    $('#overall').textContent=bandTxt(o)+' (about '+cefr(o)+')';
+    $('#overallNote').textContent='Average of the four papers, rounded to the nearest half band.';
+  }else{$('#overall').textContent='–';$('#overallNote').textContent='Check Listening and Reading, then choose your own estimate for Writing and Speaking.'}
+}
+
+function onField(e){
+  const el=e.target;if(!el||!el.matches)return;
+  if(el.name==='t1mode')setT1mode();
+  if(!el.dataset||el.dataset.s!=='1')return;
+  if(el.type==='radio')ST.f[el.name]=el.value;else if(el.id)ST.f[el.id]=el.value;else return;
+  save();
+  if(el.classList.contains('essay'))wc(el);
+  if(el.id==='self-w'||el.id==='self-s')renderResults();
+}
+let resetTimer=null;
+document.addEventListener('input',onField);
+document.addEventListener('change',onField);
+document.addEventListener('click',e=>{
+  const b=e.target.closest&&e.target.closest('button');if(!b)return;
+  if(b.dataset.check)checkTest(b.dataset.check);
+  else if(b.dataset.reset){
+    if(b.dataset.armed){delete b.dataset.armed;b.textContent='Reset answers';resetTest(b.dataset.reset)}
+    else{b.dataset.armed='1';b.textContent='Click again to erase';setTimeout(()=>{if(b.dataset.armed){delete b.dataset.armed;b.textContent='Reset answers'}},4000)}
+  }
+  else if(b.classList.contains('showT')){const x=b.closest('.transcript');b.remove();const n=$('.tnote',x);if(n)n.remove();$('.tbody',x).hidden=false}
+  else if(b.dataset.say)speakOnce(b.dataset.say,EXAMINER);
+  else if(b.id==='copyW')copyWriting();
+  else if(b.id==='p2start')p2start();
+  else if(b.id==='p2stop'){p2stop();stopPlayer()}
+  else if(b.id==='goListening')show('listening');
+  else if(b.id==='resetAll'){
+    if(b.dataset.armed){
+      ST={f:{},res:{}};try{localStorage.removeItem(STORE)}catch(x){}
+      stopPlayer();p2stop();buildAll();show('start');
+    }else{b.dataset.armed='1';b.textContent='Click again to erase everything';setTimeout(()=>{if(b.isConnected&&b.dataset.armed){delete b.dataset.armed;b.textContent='Erase all answers'}},4000)}
+  }
+});
+$$('.tab').forEach(b=>b.addEventListener('click',()=>show(b.dataset.tab)));
+if(HAS_TTS){loadVoices();speechSynthesis.onvoiceschanged=loadVoices;setTimeout(loadVoices,800);setTimeout(loadVoices,2500)}
+
+function buildAll(){
+  buildListening();buildReading();buildWriting();buildSpeaking();buildResults();
+  initSub();initTimers();restore();setT1mode();loadVoices();
+  ['l','r'].forEach(t=>{if(ST.res[t]!=null)checkTest(t)});
+  renderResults();
+}
+indexChoices();
+buildAll();
 </script>
 </body>
 </html>

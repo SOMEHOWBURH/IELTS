@@ -54,7 +54,6 @@
   .tab:hover{color:var(--ink);text-decoration:none}
   .tab[aria-current="page"]{color:var(--ink);border-color:var(--accent);font-weight:600}
   
-  /* Сетка для карточек тестов */
   .test-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
@@ -137,6 +136,7 @@
     <div class="row" style="display:flex;gap:2px;">
       <a class="tab" href="index.html" aria-current="page">Home</a>
       <a class="tab" href="practice.html">Test 1</a>
+      <a class="tab" href="test2.html">Test 2</a>
     </div>
     <button class="tab" id="themeBtn" type="button" aria-label="Toggle dark mode">◐ Theme</button>
   </div>
@@ -146,7 +146,7 @@
   
   <div class="test-grid">
     
-        <!-- TEST 1 -->
+    <!-- TEST 1 -->
     <div class="test-card">
       <h3>Test 1: Cambridge 8</h3>
       <span class="badge active">Available</span>
@@ -197,7 +197,6 @@
 
 <footer class="foot">
   <p>Unofficial practice material · Not connected with the IELTS owners</p>
-  <p><a href="LICENSE">MIT licensed</a> · <a href="README.md">README</a></p>
 </footer>
 
 <script>
