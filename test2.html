@@ -404,6 +404,7 @@ function checkTest(t){
   const panel=$('#p-'+(t==='l'?'listening':'reading'));
   $$('[data-s]',panel).forEach(el=>{el.disabled=true});
   ST.res[t]=score;save();
+    saveResultToDB(t === 'l' ? 'Test 2 - Listening' : 'Test 2 - Reading', score);
   const b=band(t==='l'?BL:BR,score);
   $('#score-'+t).innerHTML='Score: '+score+' / 40 &middot; about band '+bandTxt(b)+' ('+cefr(b)+')<br><span class="note">'+parts.map((p,i)=>p.n+': '+(part[i]||0)+'/'+(p.r[1]-p.r[0]+1)).join(' &middot; ')+'</span>';
   if(t==='l')unlockTranscripts();

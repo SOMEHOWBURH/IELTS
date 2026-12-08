@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>B2 English Practice Test</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
@@ -192,6 +193,14 @@ audio{width:100%; margin-top:10px;}
 <section class="panel" id="p-results" hidden></section>
 </main>
 <script>
+  const supabaseClient = window.supabase.createClient('https://agyhqjwkbsckvhnqwiho.supabase.co/rest/v1/', 'sb_publishable_jYydMTZasbKgfYCnhIDvSg_P9loc_Bs');
+
+async function saveResultToDB(testName, score) {
+  const { data: { user } } = await supabaseClient.auth.getUser();
+  if (user) {
+    await supabaseClient.from('results').insert([{ test_name: testName, score: score, user_id: user.id }]);
+  }
+}
 /* ================= LISTENING DATA (Cambridge Test 8) ================= */
 const LISTENING={sections:[
 {id:1,range:[1,10],theme:'John\'s inquiry about volunteering at Hilary Lodge Retirement Home',
@@ -638,6 +647,7 @@ function checkTest(t){
   const panel=$('#p-'+(t==='l'?'listening':'reading'));
   $$('[data-s]',panel).forEach(el=>{el.disabled=true});
   ST.res[t]=score;save();
+  saveResultToDB(t === 'l' ? 'Test 1 - Listening' : 'Test 1 - Reading', score);
   const b=band(t==='l'?BL:BR,score);
   $('#score-'+t).innerHTML='Score: '+score+' / 40 &middot; about band '+bandTxt(b)+' ('+cefr(b)+')<br><span class="note">'+parts.map((p,i)=>p.n+': '+(part[i]||0)+'/'+(p.r[1]-p.r[0]+1)).join(' &middot; ')+'</span>';
   if(t==='l')unlockTranscripts();
