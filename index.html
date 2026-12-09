@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   :root{
     --bg:#f3f5f8; --surface:#ffffff; --ink:#18212f; --muted:#5b6678; --line:#d9dfe8;
@@ -74,11 +75,7 @@
     transform: translateY(-4px);
     box-shadow: 0 10px 20px rgba(0,0,0,0.05);
   }
-  
-  .test-card h3 {
-    font-size: 1.25rem;
-    margin-bottom: 8px;
-  }
+  .test-card h3 { font-size: 1.25rem; margin-bottom: 8px; }
   
   .badge {
     display: inline-block;
@@ -120,6 +117,19 @@
   .btn:hover { filter: brightness(1.05); text-decoration: none; }
   .btn.disabled { background: var(--soft); border-color: var(--line); color: var(--muted); cursor: not-allowed; }
   
+  .lock-screen {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 60px 20px;
+    text-align: center;
+    margin: 40px 0;
+  }
+  .lock-icon { font-size: 3rem; margin-bottom: 20px; }
+  .lock-screen h2 { margin-bottom: 10px; }
+  .lock-screen p { color: var(--muted); max-width: 500px; margin: 0 auto 24px; }
+  .lock-screen .btn { display: inline-block; width: auto; padding: 12px 24px; }
+
   .foot{padding:28px 16px 48px;color:var(--muted);font-size:.88rem;text-align:center}
   .foot p{margin:0 0 6px}
 </style>
@@ -135,9 +145,7 @@
   <div class="wrap">
     <div class="row" style="display:flex;gap:2px;">
       <a class="tab" href="index.html" aria-current="page">Home</a>
-      <a class="tab" href="practice.html">Test 1</a>
-      <a class="tab" href="test2.html">Test 2</a>
-      <a class="tab" href="profile.html">My Profile</a> 
+      <a class="tab" href="profile.html" id="navProfile">My Profile</a>
     </div>
     <button class="tab" id="themeBtn" type="button" aria-label="Toggle dark mode">◐ Theme</button>
   </div>
@@ -145,50 +153,48 @@
 
 <main class="wrap">
   
-  <div class="test-grid">
+  <div id="lockScreen" class="lock-screen hidden" style="display:none;">
+    <div class="lock-icon">🔒</div>
+    <h2>Registration Required</h2>
+    <p>To access the IELTS practice tests and track your progress, you need to log in or create a free account.</p>
+    <a href="profile.html" class="btn">Go to Log In / Sign Up</a>
+  </div>
+
+  <div id="testGrid" class="test-grid" style="display:none;">
     
-    <!-- TEST 1 -->
     <div class="test-card">
       <h3>Test 1: Cambridge 8</h3>
       <span class="badge active">Available</span>
-      
       <ul class="sections-list">
         <li>🎧 Listening</li>
         <li>📖 Reading</li>
         <li>✍️ Writing</li>
         <li>🗣️ Speaking</li>
       </ul>
-      
       <a href="practice.html" class="btn">Start Test 1</a>
     </div>
 
-    <!-- TEST 2 -->
     <div class="test-card">
       <h3>Test 2: Cambridge 21</h3>
       <span class="badge active">Available</span>
-      
       <ul class="sections-list">
         <li>🎧 Listening</li>
         <li>📖 Reading</li>
         <li>✍️ Writing</li>
         <li>🗣️ Speaking</li>
       </ul>
-      
       <a href="test2.html" class="btn">Start Test 2</a>
     </div>
 
-    <!-- TEST 3 -->
     <div class="test-card">
       <h3>Test 3: Coming Soon</h3>
       <span class="badge soon">Coming Soon</span>
-      
       <ul class="sections-list">
         <li>🎧 Listening</li>
         <li>📖 Reading</li>
         <li>✍️ Writing</li>
         <li>🗣️ Speaking</li>
       </ul>
-      
       <a href="#" class="btn disabled" onclick="return false;">Not Ready</a>
     </div>
 
@@ -201,6 +207,31 @@
 </footer>
 
 <script>
+  const SUPABASE_URL = 'https://agyhqjwkbsckvhnqwiho.supabase.co'; 
+  const SUPABASE_KEY = 'sb_publishable_jYydMTZasbKgfYCnhIDvSg_P9loc_Bs';
+  const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  const lockScreen = document.getElementById('lockScreen');
+  const testGrid = document.getElementById('testGrid');
+
+  async function checkAuth() {
+    const { data: { session } } = await supabaseClient.auth.getSession();
+    
+    if (session) {
+      lockScreen.style.display = 'none';
+      testGrid.style.display = 'grid';
+    } else {
+      lockScreen.style.display = 'block';
+      testGrid.style.display = 'none';
+    }
+  }
+
+  checkAuth();
+
+  supabaseClient.auth.onAuthStateChange((event, session) => {
+    checkAuth();
+  });
+
   (function(){
     var root=document.documentElement, btn=document.getElementById('themeBtn');
     var saved=null;
